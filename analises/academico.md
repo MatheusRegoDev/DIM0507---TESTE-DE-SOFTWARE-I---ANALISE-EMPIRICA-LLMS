@@ -52,21 +52,13 @@
 
  Regra | Combinação de condições | Ação prevista na especificação |
 |---|---|---|
-| ACA-01 | Frequência nula | Rejeitar com `NullPointerException` |
-| ACA-02 | Alguma nota é nula | Rejeitar com `NullPointerException` |
-| ACA-03 | Frequência menor que 0 ou maior que 100 | Rejeitar com `IllegalArgumentException` |
-| ACA-04 | Alguma nota é não finita ou está fora de `[0,10]` | Rejeitar com `IllegalArgumentException` |
-| ACA-05 | Frequência abaixo de 75% e média arredondada menor que 3 | Retornar `REMF` |
-| ACA-06 | Frequência abaixo de 75% e média arredondada maior ou igual a 3 | Retornar `REPF` |
-| ACA-07 | Frequência de pelo menos 75% e média arredondada menor que 3 | Retornar `REP` |
-| ACA-08 | Frequência de pelo menos 75% e média arredondada maior ou igual a 7 | Retornar `APR` |
-| ACA-09 | Frequência de pelo menos 75%, média arredondada entre 5 inclusive e 7 exclusive, e todas as notas arredondadas de pelo menos 3 | Retornar `APRN` |
-| ACA-10 | Frequência de pelo menos 75%, média arredondada maior ou igual a 3, mas média menor que 5 ou alguma nota arredondada menor que 3, após excluir média >=7 | Retornar `REC` |
-| ACA-11 | Nota ou média precisa ser arredondada antes da decisão | Arredondar cada nota para uma casa com `HALF_UP`, calcular a média dessas notas e arredondar a média para uma casa com `HALF_UP` |
-| ACA-12 | Frequência exatamente 75% e média em qualquer faixa válida | Tratar como frequência suficiente, nunca como frequência abaixo de 75% |
-| ACA-13 | Média exatamente 3,0 | Não classificar como média menor que 3; aplicar `REPF`, `REC` ou outra regra conforme frequência e demais condições |
-| ACA-14 | Média exatamente 5,0 e todas as notas pelo menos 3 | Permitir `APRN` quando a frequência for pelo menos 75% |
-| ACA-15 | Média exatamente 7,0 e frequência pelo menos 75% | Retornar `APR`, antes da verificação de `APRN` |
+| R1 | Entrada válida; frequência < 75%; Média < 3,0 | REMF |
+| R2 | Entrada válida; frequência < 75%; Média >= 3,0 | REPF |
+| R3 | Entrada válida; frequência >= 75%; Média < 3,0 | REP |
+| R4 | Entrada válida; frequência >= 75%; Média >= 7,0 | APR |
+| R5 | Entrada válida; frequência >= 75%; Média >= 5,0 e Média <= 7,0, todas as notas são pelo menos 3,0 | APRN |
+| R6 | Entrada válida; frequência >= 75%; Média >= 5,0 e Média <= 7,0, alguma nota não é pelo menos 3,0 | REC |
+| R7 | Entrada válida; frequência >= 75%; Média <= 3,0 | REC |
 
 ### Análise caixa-branca do grupo
 

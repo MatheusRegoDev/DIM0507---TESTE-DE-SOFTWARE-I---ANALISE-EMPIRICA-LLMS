@@ -14,32 +14,22 @@
 
 | Parâmetro ou regra | Classe de equivalência | Domínio ou condição |
 |---|---|---|
-| Nota 1, nota 2 ou nota 3 | Nota válida no limite inferior | Valor finito igual a `0`, pertencente ao intervalo válido |
-| Nota 1, nota 2 ou nota 3 | Nota válida no interior | Valor finito maior que `0` e menor que `10` |
-| Nota 1, nota 2 ou nota 3 | Nota válida no limite superior | Valor finito igual a `10`, pertencente ao intervalo válido |
-| Nota 1, nota 2 ou nota 3 | Nota nula | `null`; deve provocar `NullPointerException` |
-| Nota 1, nota 2 ou nota 3 | Nota não finita | `NaN`, `Float.POSITIVE_INFINITY` ou `Float.NEGATIVE_INFINITY`; deve provocar `IllegalArgumentException` |
-| Nota 1, nota 2 ou nota 3 | Nota abaixo do domínio | Valor menor que `0`; deve provocar `IllegalArgumentException` |
-| Nota 1, nota 2 ou nota 3 | Nota acima do domínio | Valor maior que `10`; deve provocar `IllegalArgumentException` |
-| Nota 1, nota 2 ou nota 3 | Nota que não altera a casa decimal | Valor cuja representação já tem uma casa decimal ou menos; arredondamento mantém o valor nessa escala |
-| Nota 1, nota 2 ou nota 3 | Nota com arredondamento para baixo | Segunda casa decimal menor que 5; arredondar para uma casa com `HALF_UP` sem elevar a primeira casa decimal |
-| Nota 1, nota 2 ou nota 3 | Nota com arredondamento de metade para cima | Segunda casa decimal igual a 5; elevar a primeira casa decimal conforme `HALF_UP` |
-| Nota 1, nota 2 ou nota 3 | Nota com arredondamento para cima | Segunda casa decimal maior que 5; elevar a primeira casa decimal |
-| Frequência | Frequência válida mínima | Inteiro igual a `0`, pertencente ao intervalo `[0,100]` |
-| Frequência | Frequência válida intermediária | Inteiro entre `0` e `100` |
-| Frequência | Frequência válida máxima | Inteiro igual a `100`, pertencente ao intervalo válido |
-| Frequência | Frequência nula | `null`; deve provocar `NullPointerException` |
-| Frequência | Frequência abaixo do domínio | Inteiro menor que `0`; deve provocar `IllegalArgumentException` |
-| Frequência | Frequência acima do domínio | Inteiro maior que `100`; deve provocar `IllegalArgumentException` |
-| Média arredondada | Média menor que 3 | Média arredondada inferior a `3,0`; participa de `REMF` ou `REP` conforme a frequência |
-| Média arredondada | Média de pelo menos 3 e menor que 5 | Média em `[3,0, 5,0)`; com frequência suficiente, resulta em `REC` |
-| Média arredondada | Média de pelo menos 5 e menor que 7 com notas suficientes | Média em `[5,0, 7,0)`, todas as notas arredondadas pelo menos `3,0`; resulta em `APRN` |
-| Média arredondada | Média de pelo menos 5 e menor que 7 com nota baixa | Média em `[5,0, 7,0)`, mas alguma nota arredondada menor que `3,0`; resulta em `REC` quando a frequência é suficiente |
-| Média arredondada | Média de pelo menos 7 | Média arredondada maior ou igual a `7,0`; resulta em `APR` quando a frequência é suficiente |
-| Frequência e média | Média baixa com frequência insuficiente | Frequência menor que `75` e média menor que `3,0`; resulta em `REMF` |
-| Frequência e média | Média suficiente com frequência insuficiente | Frequência menor que `75` e média maior ou igual a `3,0`; resulta em `REPF` |
-| Frequência e média | Média baixa com frequência suficiente | Frequência maior ou igual a `75` e média menor que `3,0`; resulta em `REP` |
-| Frequência e média | Frequência suficiente | Frequência maior ou igual a `75`; permite `APR`, `APRN` ou `REC` conforme a média e as notas |
+| Nota 1, nota 2 ou nota 3 | Nota válida | 0 a 10 |
+| Nota 1, nota 2 ou nota 3 | Nota fora do domínio | Nota < 0 ou Nota > 10 |
+| Nota 1, nota 2 ou nota 3 | Nota nula | Null |
+| Frequência | Frequência válida insuficiente | 0 a 74% |
+| Frequência | Frequência válida suficiente | 75% a 100% |
+| Frequência | Frequência fora do domínio | Frequência < 0 ou Frequência > 100% |
+| Frequência | Frequência nula | null |
+| Média | Média < 3 | REMF ou REP|
+| Média | Média >= 3 a < 5| REPF ou REC |
+| Média | Média >= 5 a < 7 e Notas 1, 2 e 3 >= 3| APRN |
+| Média | Média >= 5 a < 7 e Nota 1 ou 2 ou 3 < 3| REC |
+| Média | Média >= 7 | APR |
+| Frequência e Média | Média baixa com frequência insuficiente | REMF: Média < 3 e Frequênca < 75% |
+| Frequência e Média | Média suficiente com frequência insuficiente | REPF: Média >= 3 e Frequênca < 75% |
+| Frequência e Média | Média baixa com frequência suficiente | REP: Média < 3 e Frequênca >= 75% |
+| Frequência e Média | Média suficiente e frequência suficiente | APRN: Média > 3 e Frequênca >= 75% |
 
 #### Valores-limite
 
@@ -47,19 +37,14 @@
 
 | Parâmetro ou regra | Valor-limite | Classes separadas e inclusão do limite |
 |---|---|---|
-| Domínio da nota | `-0,1 / 0 / 10 / 10,1` | `-0,1` é inválido; `0` é válido; `10` é válido; `10,1` é inválido |
-| Finitude da nota | `-∞ / NaN / +∞` | Todos os valores não finitos são inválidos e provocam `IllegalArgumentException` |
-| Domínio da frequência | `-1 / 0 / 100 / 101` | `-1` e `101` são inválidos; `0` e `100` pertencem ao intervalo válido |
-| Frequência de faltas | `74 / 75` | `74` pertence à classe abaixo de 75%; `75` pertence à classe de frequência suficiente |
-| Média para reprovação por média | `2,9 / 3,0 / 3,1` | Média `2,9` é menor que 3; `3,0` e `3,1` não são menores que 3 |
-| Média para aprovação por notas | `4,9 / 5,0 / 5,1` | `4,9` não alcança a faixa de `APRN`; `5,0` e `5,1` alcançam o limite inferior, se as notas permitirem |
-| Média para aprovação por média | `6,9 / 7,0 / 7,1` | `6,9` pode ser `APRN` ou `REC`; `7,0` e `7,1` resultam em `APR` com frequência suficiente |
-| Nota individual para `APRN` | `2,9 / 3,0 / 3,1` | Uma nota `2,9` impede `APRN`; `3,0` e `3,1` satisfazem a condição de menor nota pelo menos 3 |
-| Arredondamento de nota | Segunda casa `4 / 5 / 6` | A segunda casa 4 arredonda para baixo; 5 arredonda para cima por `HALF_UP`; 6 também arredonda para cima |
-| Arredondamento da média | Média antes do arredondamento imediatamente abaixo, em e acima de um limite | A média usada nas decisões é a média arredondada para uma casa; deve ser testada a mudança em `3,0`, `5,0` e `7,0` |
-| Nota arredondada antes da média | Nota que passa de `2,9` para `3,0` ou de `2,99` para `3,0` | A condição de todas as notas pelo menos 3 usa a nota já arredondada; `3,0` satisfaz a condição |
-| Prioridade das decisões | Média menor que `3` com qualquer frequência | A média menor que 3 é avaliada antes das demais regras; retorna `REMF` se frequência <75 ou `REP` se frequência >=75 |
-| Prioridade das decisões | Frequência menor que `75` com média >=3 | Retorna `REPF`, independentemente de a média estar na faixa de `APRN` |
+| Nota no limite inferior do domínio | 0,0 | Nota < 0,0 é inválida e Nota = 0 a 10 é válida  |
+| Nota no limite supeior do domínio | 10,0 | Nota de 0 a 10 é válida e Nota > 10 é inválida  |
+| Frequência no limite inferior do domínio | 0% | Frequência < 0% é inválida e Frequência de 0% a 100% é válida  |
+| Frequência no limite superior do domínio | 100% | Frequência > 100% é inválida e Frequência de 0% a 100% é válida  |
+| Frequência na situação acadêmica | 75% | Frequência de 0% a 74% é insuficiente e Frequência de 75% a 100% é suficiente  |
+|  | 3,0 |   |
+|  | 5,0 |   |
+|  | 7,0 |   |
 
 #### Tabela de decisão
 

@@ -42,9 +42,9 @@
 | Frequência no limite inferior do domínio | 0% | Frequência < 0% é inválida e Frequência de 0% a 100% é válida  |
 | Frequência no limite superior do domínio | 100% | Frequência > 100% é inválida e Frequência de 0% a 100% é válida  |
 | Frequência na situação acadêmica | 75% | Frequência de 0% a 74% é insuficiente e Frequência de 75% a 100% é suficiente  |
-|  | 3,0 |   |
-|  | 5,0 |   |
-|  | 7,0 |   |
+| Média em 3,0 | 3,0 | Média < 3 é separada da média >= 3. O limite 3,0 pertence à classe >= 3  |
+| Classificação de APRN | 5,0 | O limite 5,0 pertence APRN, dependendo da condição das notas  |
+| Classificação de APR | 7,0 | O limite 7,0 pertence à classe APR |
 
 #### Tabela de decisão
 
@@ -66,17 +66,12 @@
 
 | Método ou trecho | Decisão, condição ou caminho | Obrigação de cobertura |
 |---|---|---|
-| `consolidarParcialmente`, validação de frequência nula | `Objects.requireNonNull(frequencia)` é executado antes das demais validações. | Exercitar frequência nula e confirmar `NullPointerException`; também executar o caminho com frequência presente. |
-| `consolidarParcialmente`, faixa da frequência | A decisão `frequencia < 0 |  |
-| `arredondarNota`, validação de nota nula | `Objects.requireNonNull(nota)` é executado para cada nota. | Exercitar nota nula em cada uma das três posições e confirmar `NullPointerException`. |
-| `arredondarNota`, finitude e domínio da nota | A decisão `!Float.isFinite(nota) |  |
-| `arredondarNota`, arredondamento individual | A nota é convertida para `BigDecimal` e recebe escala 1 com `RoundingMode.HALF_UP`. | Exercitar arredondamento para baixo, metade exata e para cima; verificar que a nota arredondada é usada posteriormente. |
-| `consolidarParcialmente`, cálculo da média | A média é calculada a partir das três notas já arredondadas e depois recebe escala 1 com `HALF_UP`. | Exercitar média exata, média com arredondamento para baixo e média com arredondamento para cima, especialmente nos limites 3, 5 e 7. |
-| `consolidarParcialmente`, média menor que 3 | A primeira decisão verifica `media.compareTo(3) < 0`. | Exercitar resultado verdadeiro com frequência abaixo de 75 e com frequência de pelo menos 75; exercitar resultado falso com média exatamente 3 ou maior. |
-| `consolidarParcialmente`, retorno de média baixa | Dentro da média menor que 3, o operador ternário verifica `frequencia < 75`. | Cobrir o retorno `REMF` e o retorno `REP`, incluindo frequência 74 e 75. |
-| `consolidarParcialmente`, frequência insuficiente após média suficiente | Depois de excluir média menor que 3, a decisão verifica `frequencia < 75`. | Exercitar o ramo verdadeiro com média pelo menos 3 e retornar `REPF`; exercitar o ramo falso com frequência pelo menos 75. |
-| `consolidarParcialmente`, média para aprovação por média | Com frequência suficiente, a decisão verifica `media >= 7`. | Exercitar verdadeiro com média 7 ou maior e falso com média abaixo de 7; confirmar que `APR` tem prioridade sobre `APRN`. |
-| `consolidarParcialmente`, menor nota | O código calcula `primeira.min(segunda).min(terceira)` para avaliar o menor valor arredondado. | Exercitar cada posição como menor nota e verificar o limite 3,0; a menor nota abaixo de 3 deve impedir `APRN`. |
-| `consolidarParcialmente`, aprovação por notas | A condição composta exige `media >= 5 && menorNota >= 3`. Ela só é alcançada quando a média é pelo menos 3 e menor que 7. | Exercitar os resultados verdadeiro e falso; cobrir média abaixo de 5, menor nota abaixo de 3, média entre 5 e 7 com menor nota 3 ou maior e curto-circuito quando `media >= 5` for falso. |
-| `consolidarParcialmente`, retorno de recuperação | O ramo final é alcançado quando frequência é suficiente, média é pelo menos 3, média é menor que 7 e a condição de `APRN` falha. | Exercitar `REC` por média entre 3 e 5 e por média entre 5 e 7 com alguma nota menor que 3. |
-| `consolidarParcialmente`, ordem dos retornos | A ordem efetiva é: média menor que 3; frequência menor que 75; média pelo menos 7; média pelo menos 5 e menor nota pelo menos 3; recuperação. | Exercitar combinações que satisfazem mais de uma descrição e confirmar o primeiro ramo aplicável. |
+| `consolidarParcialmente`, validação de frequência nula | `NullPointerException` é lançado quando nulo e caso contrário continua | Cobrir excessão |
+| Validação de frequência: frequência < 0 ou frequência > 100 | A segunda condição só é avaliada se a primeira for falsa | Cobrir resultado verdadeiro/falso da decisão, ambos resultados de cada condição quando avaliável e curto-circuito |
+| `arredondarNota` para cada nota | Cada resultado é arredondado antes de calcular a média | Cobrir caminho válido de cada parâmetro e sua validação individual |
+| `arredondarNota` | `NullPointerException` é lançado quando nulo e caso contrário continua | Cobrir os caminhos para cada posição de nota |
+| Cálculo da média | Soma as três notas já arredondadas e arredonda a média | Cobrir o caminho sequencial e valores da média em torno de 3,0, 5,0 e 7,0 |
+| `if (media < 3)` | Se verdadeiro, retorna situação definida por frequência; se falso, continua | Cobrir ambos os ramos |
+| `if (frequencia < 75)` após média >= 3 | Verdadeiro retorna REPF; falso continua | Cobrir ambos os ramos no contexto alcançável |
+| `if (media >= 7)` | Verdadeiro retorna APR; falso segue | Cobrir ambos os ramos após frequência >= 75% e média >= 3 |
+| `media >= 5 && menorNota >= 3` | APRN; a condição da menor nota só é avaliada se a média for >= 5 | Cobrir decisão verdadeiro/falso, resultados de cada condição quando avaliável e curto-circuito |

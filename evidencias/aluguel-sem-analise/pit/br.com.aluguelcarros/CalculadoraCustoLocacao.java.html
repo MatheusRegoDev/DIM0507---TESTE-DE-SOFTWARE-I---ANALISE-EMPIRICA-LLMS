@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>CalculadoraCustoLocacao.java</h1>
+
+<table class="src">
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package br.com.aluguelcarros;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.BigDecimal;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.math.RoundingMode;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>public class CalculadoraCustoLocacao</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>{</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    /**</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * Calcula o custo da loca&#231;&#227;o somando as di&#225;rias com descontos, o excedente</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * de quilometragem, o seguro e o atraso na devolu&#231;&#227;o.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     *</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_12'/>
+12
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_12'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param categoria categoria do ve&#237;culo</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param nivelCliente n&#237;vel de fidelidade do cliente</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param numeroDiarias quantidade de di&#225;rias contratadas, no m&#237;nimo uma</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_15'/>
+15
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_15'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param quilometrosRodados quilometragem total, maior ou igual a zero</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param horasAtraso horas de atraso na devolu&#231;&#227;o, maior ou igual a zero</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param seguro tipo de seguro contratado</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @param possuiAtrasoAnterior indica se o cliente tem registro de atraso anterior</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @return custo em reais, arredondado para duas casas decimais com metade para cima</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @throws NullPointerException se a categoria, o n&#237;vel do cliente ou o seguro for nulo</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     * @throws IllegalArgumentException se houver menos de uma di&#225;ria, quilometragem negativa ou atraso negativo</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>     */</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_23'/>
+23
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_23'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public BigDecimal calcularCustoLocacao(CategoriaVeiculo categoria, NivelCliente nivelCliente, int numeroDiarias, int quilometrosRodados, int horasAtraso, TipoSeguro seguro, boolean possuiAtrasoAnterior)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_25'/>
+25
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_25'>3</a>
+<span>
+1. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+2. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+3. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (categoria == null || nivelCliente == null || seguro == null)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_27'/>
+27
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_27'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new NullPointerException(&#34;Argumentos n&#227;o podem ser nulos&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_30'/>
+30
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_30'>2</a>
+<span>
+1. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+2. calcularCustoLocacao : changed conditional boundary &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (numeroDiarias &#60;= 0)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_32'/>
+32
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_32'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;N&#250;mero de di&#225;rias deve ser maior que zero&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_33'/>
+33
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_33'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_35'/>
+35
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_35'>2</a>
+<span>
+1. calcularCustoLocacao : changed conditional boundary &rarr; KILLED<br/>
+2. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (quilometrosRodados &#60; 0)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Quilometragem rodada n&#227;o pode ser negativa&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_40'/>
+40
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_40'>2</a>
+<span>
+1. calcularCustoLocacao : changed conditional boundary &rarr; KILLED<br/>
+2. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (horasAtraso &#60; 0)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Horas de atraso n&#227;o podem ser negativas&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_45'/>
+45
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_45'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        BigDecimal valorDiaria;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_46'/>
+46
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_46'>1</a>
+<span>
+1. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (categoria == CategoriaVeiculo.ECONOMICO)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_48'/>
+48
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_48'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            valorDiaria = new BigDecimal(&#34;120.00&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_49'/>
+49
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_49'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_50'/>
+50
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_50'>1</a>
+<span>
+1. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        else if (categoria == CategoriaVeiculo.INTERMEDIARIO)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_51'/>
+51
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_51'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_52'/>
+52
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_52'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            valorDiaria = new BigDecimal(&#34;180.00&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_53'/>
+53
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_53'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_54'/>
+54
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_54'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        else</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_55'/>
+55
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_55'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_56'/>
+56
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_56'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            valorDiaria = new BigDecimal(&#34;280.00&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_57'/>
+57
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_57'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_58'/>
+58
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_58'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_59'/>
+59
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_59'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        BigDecimal taxaDescontoDuracao;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_60'/>
+60
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_60'>2</a>
+<span>
+1. calcularCustoLocacao : changed conditional boundary &rarr; KILLED<br/>
+2. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (numeroDiarias &#60;= 2)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_61'/>
+61
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_61'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_62'/>
+62
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_62'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            taxaDescontoDuracao = BigDecimal.ZERO;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_63'/>
+63
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_63'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_64'/>
+64
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_64'>2</a>
+<span>
+1. calcularCustoLocacao : changed conditional boundary &rarr; SURVIVED<br/>
+2. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        else if (numeroDiarias &#60;= 6)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_65'/>
+65
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_65'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_66'/>
+66
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_66'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            taxaDescontoDuracao = new BigDecimal(&#34;0.05&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_67'/>
+67
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_67'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_68'/>
+68
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_68'>2</a>
+<span>
+1. calcularCustoLocacao : changed conditional boundary &rarr; SURVIVED<br/>
+2. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        else if (numeroDiarias &#60;= 14)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_69'/>
+69
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_69'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_70'/>
+70
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_70'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            taxaDescontoDuracao = new BigDecimal(&#34;0.10&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_71'/>
+71
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_71'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_72'/>
+72
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_72'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        else</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_73'/>
+73
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_73'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_74'/>
+74
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_74'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            taxaDescontoDuracao = new BigDecimal(&#34;0.15&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_75'/>
+75
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_75'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_76'/>
+76
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_76'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_77'/>
+77
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_77'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal valorBrutoDiarias = valorDiaria.multiply(BigDecimal.valueOf(numeroDiarias));</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_78'/>
+78
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_78'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal descontoDuracao = valorBrutoDiarias.multiply(taxaDescontoDuracao);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_79'/>
+79
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_79'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal valorDiariasComDesconto = valorBrutoDiarias.subtract(descontoDuracao);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_80'/>
+80
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_80'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_81'/>
+81
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_81'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // Cada condi&#231;&#227;o representa um requisito independente para o benef&#237;cio.</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_82'/>
+82
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_82'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        BigDecimal taxaDescontoFidelidade;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_83'/>
+83
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_83'>4</a>
+<span>
+1. calcularCustoLocacao : changed conditional boundary &rarr; SURVIVED<br/>
+2. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+3. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+4. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (nivelCliente == NivelCliente.PRATA &#38;&#38; numeroDiarias &#62;= 7 &#38;&#38; !possuiAtrasoAnterior)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_84'/>
+84
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_84'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_85'/>
+85
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_85'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            taxaDescontoFidelidade = new BigDecimal(&#34;0.05&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_86'/>
+86
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_86'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_87'/>
+87
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_87'>4</a>
+<span>
+1. calcularCustoLocacao : changed conditional boundary &rarr; SURVIVED<br/>
+2. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+3. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+4. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        else if (nivelCliente == NivelCliente.OURO &#38;&#38; numeroDiarias &#62;= 5 &#38;&#38; !possuiAtrasoAnterior)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_88'/>
+88
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_88'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_89'/>
+89
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_89'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            taxaDescontoFidelidade = new BigDecimal(&#34;0.10&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_90'/>
+90
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_90'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_91'/>
+91
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_91'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        else</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_92'/>
+92
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_92'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_93'/>
+93
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_93'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            taxaDescontoFidelidade = BigDecimal.ZERO;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_94'/>
+94
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_94'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_95'/>
+95
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_95'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_96'/>
+96
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_96'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal descontoFidelidade = valorDiariasComDesconto.multiply(taxaDescontoFidelidade);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_97'/>
+97
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_97'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal valorFinalDiarias = valorDiariasComDesconto.subtract(descontoFidelidade);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_98'/>
+98
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_98'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_99'/>
+99
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_99'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        // O uso de long evita estouro ao multiplicar uma quantidade grande de di&#225;rias.</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_100'/>
+100
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_100'>1</a>
+<span>
+1. calcularCustoLocacao : Replaced long multiplication with division &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        long franquiaQuilometros = 100L * numeroDiarias;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_101'/>
+101
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_101'>1</a>
+<span>
+1. calcularCustoLocacao : Replaced long subtraction with addition &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        long quilometrosExcedentes = (long) quilometrosRodados - franquiaQuilometros;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_102'/>
+102
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_102'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        BigDecimal custoQuilometragem;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_103'/>
+103
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_103'>2</a>
+<span>
+1. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; SURVIVED<br/>
+2. calcularCustoLocacao : changed conditional boundary &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (quilometrosExcedentes &#60;= 0)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_104'/>
+104
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_104'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_105'/>
+105
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_105'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            custoQuilometragem = BigDecimal.ZERO;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_106'/>
+106
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_106'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_107'/>
+107
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_107'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        else</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_108'/>
+108
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_108'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_109'/>
+109
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_109'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            BigDecimal tarifaQuilometrica;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_110'/>
+110
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_110'>2</a>
+<span>
+1. calcularCustoLocacao : changed conditional boundary &rarr; KILLED<br/>
+2. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>            if (quilometrosExcedentes &#60;= 100)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_111'/>
+111
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_111'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_112'/>
+112
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_112'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                tarifaQuilometrica = new BigDecimal(&#34;0.80&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_113'/>
+113
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_113'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_114'/>
+114
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_114'>2</a>
+<span>
+1. calcularCustoLocacao : changed conditional boundary &rarr; SURVIVED<br/>
+2. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>            else if (quilometrosExcedentes &#60;= 300)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_115'/>
+115
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_115'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_116'/>
+116
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_116'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                tarifaQuilometrica = new BigDecimal(&#34;1.00&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_117'/>
+117
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_117'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_118'/>
+118
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_118'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            else</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_119'/>
+119
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_119'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_120'/>
+120
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_120'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>                tarifaQuilometrica = new BigDecimal(&#34;1.50&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_121'/>
+121
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_121'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>            }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_122'/>
+122
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_122'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            custoQuilometragem = BigDecimal.valueOf(quilometrosExcedentes).multiply(tarifaQuilometrica);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_123'/>
+123
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_123'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_124'/>
+124
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_124'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_125'/>
+125
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_125'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        BigDecimal valorSeguroDiaria;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_126'/>
+126
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_126'>1</a>
+<span>
+1. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (seguro == TipoSeguro.SEM_SEGURO)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_127'/>
+127
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_127'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_128'/>
+128
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_128'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            valorSeguroDiaria = BigDecimal.ZERO;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_129'/>
+129
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_129'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_130'/>
+130
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_130'>1</a>
+<span>
+1. calcularCustoLocacao : removed conditional - replaced equality check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        else if (seguro == TipoSeguro.BASICO)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_131'/>
+131
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_131'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_132'/>
+132
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_132'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            valorSeguroDiaria = new BigDecimal(&#34;25.00&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_133'/>
+133
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_133'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_134'/>
+134
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_134'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        else</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_135'/>
+135
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_135'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_136'/>
+136
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_136'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            valorSeguroDiaria = new BigDecimal(&#34;45.00&#34;);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_137'/>
+137
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_137'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_138'/>
+138
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_138'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal custoSeguro = valorSeguroDiaria.multiply(BigDecimal.valueOf(numeroDiarias));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_139'/>
+139
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_139'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_140'/>
+140
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_140'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        BigDecimal custoAtraso;</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_141'/>
+141
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_141'>2</a>
+<span>
+1. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; SURVIVED<br/>
+2. calcularCustoLocacao : changed conditional boundary &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (horasAtraso &#60;= 1)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_142'/>
+142
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_142'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_143'/>
+143
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_143'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            custoAtraso = BigDecimal.ZERO;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_144'/>
+144
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_144'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_145'/>
+145
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_145'>2</a>
+<span>
+1. calcularCustoLocacao : changed conditional boundary &rarr; SURVIVED<br/>
+2. calcularCustoLocacao : removed conditional - replaced comparison check with false &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        else if (horasAtraso &#60;= 3)</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_146'/>
+146
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_146'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_147'/>
+147
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_147'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            custoAtraso = valorDiaria.multiply(new BigDecimal(&#34;0.20&#34;)).multiply(BigDecimal.valueOf(horasAtraso));</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_148'/>
+148
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_148'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_149'/>
+149
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_149'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        else</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_150'/>
+150
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_150'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        {</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_151'/>
+151
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_151'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            custoAtraso = valorDiaria;</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_152'/>
+152
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_152'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_153'/>
+153
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_153'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_154'/>
+154
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_154'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        BigDecimal total = valorFinalDiarias.add(custoQuilometragem).add(custoSeguro).add(custoAtraso);</span></pre></td></tr>
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_155'/>
+155
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_155'>1</a>
+<span>
+1. calcularCustoLocacao : replaced return value with null for br/com/aluguelcarros/CalculadoraCustoLocacao::calcularCustoLocacao &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return total.setScale(2, RoundingMode.HALF_UP);</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_156'/>
+156
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_156'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@4dad2363_157'/>
+157
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_157'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_25'>25</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_25'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:horasAtrasoNegativasLancaIllegalArgumentException()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:horasAtrasoNegativasLancaIllegalArgumentException()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:tipoSeguroNuloLancaNullPointerException()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_30'>30</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_30'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:numeroDiariasZeroLancaIllegalArgumentException()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:numeroDiariasZeroLancaIllegalArgumentException()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_35'>35</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_35'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:horasAtrasoNegativasLancaIllegalArgumentException()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:quilometragemNegativaLancaIllegalArgumentException()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_40'>40</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_40'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:horasAtrasoNegativasLancaIllegalArgumentException()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_46'>46</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_46'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_50'>50</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_50'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_60'>60</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_60'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#6]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_64'>64</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_64'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[108],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[108],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[108],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clientePrataComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#2]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_68'>68</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_68'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[123],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[123],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[123],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clientePrataComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clientePrataComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_83'>83</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_83'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[169],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[169],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[169],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clientePrataComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_87'>87</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_87'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[189],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[189],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[189],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>4.<span><b>4</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_100'>100</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_100'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</span></span> Replaced long multiplication with division &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_101'>101</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_101'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8]</span></span> Replaced long subtraction with addition &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_103'>103</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_103'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>none</span></span> removed conditional - replaced comparison check with false &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[238],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[238],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[238],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE]" style="display:none;">Covered by tests:
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#9]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#11]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#10]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clientePrataComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#6]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#5]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#7]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#2]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#1]</li> 
+</ul>
+</div></div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[238],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[238],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[238],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#9]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#11]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#10]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clientePrataComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#6]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#5]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#7]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#2]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#1]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_110'>110</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_110'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</span></span> changed conditional boundary &rarr; KILLED</span>
+</div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_114'>114</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_114'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#6]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[267],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[267],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[267],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#6]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#7]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_126'>126</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_126'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#11]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_130'>130</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_130'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8]</span></span> removed conditional - replaced equality check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_141'>141</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_141'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>none</span></span> removed conditional - replaced comparison check with false &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[341],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[341],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[341],-mutator=org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE]" style="display:none;">Covered by tests:
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#9]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#11]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#10]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clientePrataComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#6]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#5]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#7]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#2]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#1]</li> 
+</ul>
+</div></div> <p class='SURVIVED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[341],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[341],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[341],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#9]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#11]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#10]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clientePrataComAtrasoAnteriorNaoRecebeDescontoFidelidade()]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#6]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#5]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#7]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#2]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#1]</li> 
+</ul>
+</div></div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_145'>145</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_145'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>none</span></span> changed conditional boundary &rarr; SURVIVED</span>
+<a title="Click to view covering tests" class="view-covered-by-tests" onClick="document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[353],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display=(document.getElementById('MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[353],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]').style.display == 'block')?'none':'block';">Covering tests</a>
+<div class="covered-tests" id="MutationIdentifier-[location=Location-[clazz=br.com.aluguelcarros.CalculadoraCustoLocacao,-method=calcularCustoLocacao,-methodDesc=(Lbr/com/aluguelcarros/CategoriaVeiculo;Lbr/com/aluguelcarros/NivelCliente;IIILbr/com/aluguelcarros/TipoSeguro;Z)Ljava/math/BigDecimal;],-indexes=[353],-mutator=org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator]" style="display:none;">Covered by tests:
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#11]</li> <li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#10]</li> 
+</ul>
+</div></div> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#10]</span></span> removed conditional - replaced comparison check with false &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@4dad2363_155'>155</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@4dad2363_155'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>calcularCustoLocacao<br/><b>Killed by : </b>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8]</span></span> replaced return value with null for br/com/aluguelcarros/CalculadoraCustoLocacao::calcularCustoLocacao &rarr; KILLED</span>
+</div> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>REMOVE_CONDITIONALS_EQUAL_ELSE</li>
+<li class='mutator'>REMOVE_CONDITIONALS_ORDER_ELSE</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clientePrataComAtrasoAnteriorNaoRecebeDescontoFidelidade()] (2 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#3] (7 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:clienteOuroComAtrasoAnteriorNaoRecebeDescontoFidelidade()] (1 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#2] (4 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#4] (9 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#8] (1 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#9] (1 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#11] (2 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#10] (1 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#6] (2 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#5] (2 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#7] (2 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[test-template:calculaCustoCorretamente(br.com.aluguelcarros.CategoriaVeiculo, br.com.aluguelcarros.NivelCliente, int, int, int, br.com.aluguelcarros.TipoSeguro, boolean, java.math.BigDecimal)]/[test-template-invocation:#1] (76 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:horasAtrasoNegativasLancaIllegalArgumentException()] (1 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:numeroDiariasZeroLancaIllegalArgumentException()] (3 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:quilometragemNegativaLancaIllegalArgumentException()] (35 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:categoriaNulaLancaNullPointerException()] (1 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:nivelClienteNuloLancaNullPointerException()] (2 ms)</li><li>br.com.aluguelcarros.SuiteSemAnalise.[engine:junit-jupiter]/[class:br.com.aluguelcarros.SuiteSemAnalise]/[method:tipoSeguroNuloLancaNullPointerException()] (3 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.17.3
+
+</body>
+</html>

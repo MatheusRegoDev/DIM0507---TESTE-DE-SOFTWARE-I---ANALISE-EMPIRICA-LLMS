@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.com.academico.SuiteSemCodigo" time="0.79" tests="24" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.com.academico.SuiteSemCodigo" time="0.264" tests="29" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
@@ -12,7 +12,7 @@
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="BR"/>
     <property name="sun.boot.library.path" value="/usr/lib/jvm/java-21-openjdk-amd64/lib"/>
-    <property name="sun.java.command" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/surefire/surefirebooter-20261201191145059_3.jar /home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/surefire 2026-12-01T19-11-44_501-jvmRun1 surefire-20261201191145059_1tmp surefire_0-20261201191145059_2tmp"/>
+    <property name="sun.java.command" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/surefire/surefirebooter-20261201200801663_3.jar /home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/surefire 2026-12-01T20-08-01_483-jvmRun1 surefire-20261201200801663_1tmp surefire_0-20261201200801663_2tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="surefire.test.class.path" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/test-classes:/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/classes:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/home/glucas/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/glucas/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/home/glucas/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/home/glucas/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:/home/glucas/.m2/repository/org/assertj/assertj-core/3.27.6/assertj-core-3.27.6.jar:/home/glucas/.m2/repository/net/bytebuddy/byte-buddy/1.17.7/byte-buddy-1.17.7.jar:"/>
     <property name="sun.cpu.endian" value="little"/>
@@ -27,7 +27,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
-    <property name="surefire.real.class.path" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/surefire/surefirebooter-20261201191145059_3.jar"/>
+    <property name="surefire.real.class.path" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/surefire/surefirebooter-20261201200801663_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="21.0.13.1+2-1-26.04.1-Ubuntu"/>
     <property name="user.name" value="glucas"/>
@@ -53,28 +53,33 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="65.0"/>
   </properties>
-  <testcase name="mediaExata3FrequenciaSuficienteDeveSerRec" classname="br.com.academico.SuiteSemCodigo" time="0.213"/>
-  <testcase name="repQuandoFrequenciaSuficienteEMediaMenorQue3" classname="br.com.academico.SuiteSemCodigo" time="0.005"/>
-  <testcase name="recQuandoMediaEntre3e5EFrequenciaSuficiente" classname="br.com.academico.SuiteSemCodigo" time="0.005"/>
-  <testcase name="aprQuandoFrequenciaSuficienteEMediaMaiorOuIgual7" classname="br.com.academico.SuiteSemCodigo" time="0.018"/>
-  <testcase name="mediaArredondadaParaBaixoQuandoMenorQueMeio" classname="br.com.academico.SuiteSemCodigo" time="0.009"/>
-  <testcase name="mediaExataNoLimite5ComTodasNotasMaiorOuIgual3" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
-  <testcase name="frequenciaExatamente75TrataComoSuficiente" classname="br.com.academico.SuiteSemCodigo" time="0.02"/>
-  <testcase name="deveLancarNullPointerExceptionQuandoFrequenciaNula" classname="br.com.academico.SuiteSemCodigo" time="0.017"/>
-  <testcase name="deveLancarNullPointerExceptionQuandoAlgumaNotaNula" classname="br.com.academico.SuiteSemCodigo" time="0.027"/>
-  <testcase name="mediaExata5TodasNotasMaiorIgual3DeveSerAprn" classname="br.com.academico.SuiteSemCodigo" time="0.009"/>
-  <testcase name="mediaExata3FrequenciaInsuficienteDeveSerRepf" classname="br.com.academico.SuiteSemCodigo" time="0.022"/>
-  <testcase name="deveLancarIllegalArgumentExceptionParaNotaForaDoIntervalo" classname="br.com.academico.SuiteSemCodigo" time="0.007"/>
-  <testcase name="remfQuandoFrequenciaInsuficienteEMediaMenorQue3" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
-  <testcase name="repfQuandoFrequenciaInsuficienteEMediaMaiorOuIgual3" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
-  <testcase name="mediaArredondadaParaCimaQuandoMetadeOuMais" classname="br.com.academico.SuiteSemCodigo" time="0.004"/>
-  <testcase name="aprnQuandoMenorNotaExatamente3" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
-  <testcase name="aprnQuandoMediaEntre5e7ENotasTodasMaiorIgual3" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
-  <testcase name="mediaExata5AlgumaNotaMenorQue3DeveSerRec" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
-  <testcase name="deveLancarIllegalArgumentExceptionParaFrequenciaForaDoIntervalo" classname="br.com.academico.SuiteSemCodigo" time="0.007"/>
-  <testcase name="mediaExata7DeveSerAprMesmoComNotasTodasMaiorIgual3" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
-  <testcase name="recQuandoMediaEntre5e7MasAlgumaNotaMenorQue3" classname="br.com.academico.SuiteSemCodigo" time="0.009"/>
-  <testcase name="deveLancarIllegalArgumentExceptionParaNotaNaoFinita" classname="br.com.academico.SuiteSemCodigo" time="0.018"/>
-  <testcase name="mediaExataNoLimite3" classname="br.com.academico.SuiteSemCodigo" time="0.008"/>
-  <testcase name="mediaExataNoLimite7" classname="br.com.academico.SuiteSemCodigo" time="0.012"/>
+  <testcase name="frequenciaNegativaDeveLancarIAE" classname="br.com.academico.SuiteSemCodigo" time="0.059"/>
+  <testcase name="deveRetornarAPRN_Media69MenorNota3" classname="br.com.academico.SuiteSemCodigo" time="0.009"/>
+  <testcase name="frequenciaZero_REPF" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="deveRetornarREMF" classname="br.com.academico.SuiteSemCodigo" time="0.005"/>
+  <testcase name="deveRetornarREPF" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="limiteFrequencia74_REMF" classname="br.com.academico.SuiteSemCodigo" time="0.004"/>
+  <testcase name="nota3NulaDeveLancarNPE" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="deveRetornarREC_NotaMenorQue3" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="frequenciaMaiorQueCemDeveLancarIAE" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="deveRetornarREP" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="deveRetornarAPRN_TodasNotasAcimaDe3" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="notaMaiorQueDezDeveLancarIAE" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="nota2NulaDeveLancarNPE" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="caminhoCurtoCircuitoFrequenciaNegativa" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="notaZero_REP" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="deveRetornarREC_MediaEntre3e4_9" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="frequenciaCem_APR" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="deveArredondarCorretamente" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="notaNegInfinityDeveLancarIAE" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="deveRetornarAPR_NotaBaixaMasMediaAlta" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="notaNaNDeveLancarIAE" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="nota1NulaDeveLancarNPE" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="notaPosInfinityDeveLancarIAE" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="caminhoCurtoCircuitoNotaMaiorQueDez" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="notaMenorQueZeroDeveLancarIAE" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="notaDez_APR" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
+  <testcase name="frequenciaNulaDeveLancarNPE" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="limiteFrequencia75_REP" classname="br.com.academico.SuiteSemCodigo" time="0.003"/>
+  <testcase name="deveRetornarAPR_Media7" classname="br.com.academico.SuiteSemCodigo" time="0.002"/>
 </testsuite>

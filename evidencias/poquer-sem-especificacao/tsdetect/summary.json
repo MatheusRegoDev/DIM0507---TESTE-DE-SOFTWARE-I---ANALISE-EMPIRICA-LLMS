@@ -3,12 +3,12 @@
   "commit": "e89ce1a28d56db314d159e8957591aef6002173d",
   "adaptacao": "junit5-magic-zero-v1",
   "arquivos": 1,
-  "metodos": 24,
+  "metodos": 18,
   "metodos_por_classe": {
-    "br.com.poquer.SuiteSemEspecificacao": 24
+    "br.com.poquer.SuiteSemEspecificacao": 18
   },
   "ocorrencias": {
-    "Assertion Roulette": 0,
+    "Assertion Roulette": 2,
     "Conditional Test Logic": 0,
     "Constructor Initialization": 0,
     "Default Test": 0,
@@ -22,7 +22,7 @@
     "Verbose Test": 0,
     "Sleepy Test": 0,
     "Eager Test": 1,
-    "Lazy Test": 17,
+    "Lazy Test": 3,
     "Duplicate Assert": 0,
     "Unknown Test": 0,
     "IgnoredTest": 0,
@@ -30,5 +30,5 @@
     "Magic Number Test": 0,
     "Dependent Test": 0
   },
-  "total_ocorrencias": 18
+  "total_ocorrencias": 6
 }

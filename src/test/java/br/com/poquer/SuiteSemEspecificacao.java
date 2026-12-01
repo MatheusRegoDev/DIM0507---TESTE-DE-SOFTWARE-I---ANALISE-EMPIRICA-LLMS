@@ -2,9 +2,12 @@ package br.com.poquer;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 class SuiteSemEspecificacao {
@@ -13,194 +16,199 @@ class SuiteSemEspecificacao {
         return new Mao(valores, naipes);
     }
 
-    @Test
-    void listaValoresNulaDeveLancarNullPointerException() {
-        assertThrows(NullPointerException.class,
-                () -> new Mao(null, List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS)));
+    private void assertClassificacao(ClassificacaoMao esperado, List<ValorCarta> valores, List<Naipe> naipes) {
+        Mao mao = criarMao(valores, naipes);
+        assertEquals(esperado, mao.classificar());
     }
 
     @Test
-    void listaNaipesNulaDeveLancarNullPointerException() {
-        assertThrows(NullPointerException.class,
-                () -> new Mao(List.of(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO), null));
+    @DisplayName("deve lançar NullPointerException quando valores é null")
+    void valoresNulo() {
+        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS);
+        assertThrows(NullPointerException.class, () -> new Mao(null, naipes));
     }
 
     @Test
-    void elementoValorNuloDeveLancarNullPointerException() {
-        List<ValorCarta> valores = Arrays.asList(ValorCarta.AS, null, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+    @DisplayName("deve lançar NullPointerException quando naipes é null")
+    void naipesNulo() {
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES,
+                ValorCarta.QUATRO, ValorCarta.CINCO);
+        assertThrows(NullPointerException.class, () -> new Mao(valores, null));
+    }
+
+    @Test
+    @DisplayName("deve lançar NullPointerException quando algum elemento das listas é null")
+    void elementoNulo() {
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.AS, null, ValorCarta.TRES,
+                ValorCarta.QUATRO, ValorCarta.CINCO);
+        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS);
         assertThrows(NullPointerException.class, () -> new Mao(valores, naipes));
+
+        List<ValorCarta> valores2 = Arrays.asList(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES,
+                ValorCarta.QUATRO, ValorCarta.CINCO);
+        List<Naipe> naipes2 = Arrays.asList(Naipe.COPAS, null, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS);
+        assertThrows(NullPointerException.class, () -> new Mao(valores2, naipes2));
     }
 
     @Test
-    void elementoNaipeNuloDeveLancarNullPointerException() {
-        List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
-        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, null, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-        assertThrows(NullPointerException.class, () -> new Mao(valores, naipes));
+    @DisplayName("deve lançar IllegalArgumentException quando tamanho das listas é diferente de 5")
+    void tamanhoInvalido() {
+        List<ValorCarta> quatro = Arrays.asList(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO);
+        List<Naipe> cinco = Arrays.asList(Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS);
+        assertThrows(IllegalArgumentException.class, () -> new Mao(quatro, cinco));
+
+        List<ValorCarta> cincoValores = Arrays.asList(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES,
+                ValorCarta.QUATRO, ValorCarta.CINCO);
+        List<Naipe> seis = Arrays.asList(Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS);
+        assertThrows(IllegalArgumentException.class, () -> new Mao(cincoValores, seis));
     }
 
     @Test
-    void tamanhoInvalidoMenorQueCincoDeveLancarIllegalArgumentException() {
-        List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS);
+    @DisplayName("deve lançar IllegalArgumentException quando há carta duplicada")
+    void cartaDuplicada() {
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.AS, ValorCarta.AS, ValorCarta.TRES,
+                ValorCarta.QUATRO, ValorCarta.CINCO);
+        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS);
         assertThrows(IllegalArgumentException.class, () -> new Mao(valores, naipes));
     }
 
     @Test
-    void tamanhoInvalidoMaiorQueCincoDeveLancarIllegalArgumentException() {
-        List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO, ValorCarta.SEIS);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS, Naipe.OUROS);
-        assertThrows(IllegalArgumentException.class, () -> new Mao(valores, naipes));
+    @DisplayName("copia defensivamente as listas")
+    void copiaDefensiva() {
+        List<ValorCarta> valores = new ArrayList<>(Arrays.asList(ValorCarta.AS, ValorCarta.DOIS,
+                ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO));
+        List<Naipe> naipes = new ArrayList<>(Arrays.asList(Naipe.COPAS, Naipe.COPAS,
+                Naipe.COPAS, Naipe.COPAS, Naipe.COPAS));
+
+        Mao mao = new Mao(valores, naipes);
+        valores.set(0, ValorCarta.REI);
+        naipes.set(0, Naipe.OUROS);
+        assertEquals(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, mao.classificar(),
+                "A classificação deve permanecer baseada nos valores originais");
     }
 
     @Test
-    void cartasDuplicadasDeveLancarIllegalArgumentException() {
-        List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.AS, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.COPAS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-        assertThrows(IllegalArgumentException.class, () -> new Mao(valores, naipes));
+    @DisplayName("SEQUENCIA_REAL_DO_MESMO_NAIPE (10‑J‑Q‑K‑A)")
+    void sequenciaRealMesmoNaipe() {
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.DEZ, ValorCarta.VALETE,
+                ValorCarta.DAMA, ValorCarta.REI, ValorCarta.AS);
+        List<Naipe> naipes = Arrays.asList(Naipe.ESPADAS, Naipe.ESPADAS,
+                Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS);
+        assertClassificacao(ClassificacaoMao.SEQUENCIA_REAL_DO_MESMO_NAIPE, valores, naipes);
     }
 
     @Test
-    void cartasDistintasAceitaCriacao() {
-        List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-        assertDoesNotThrow(() -> criarMao(valores, naipes));
+    @DisplayName("SEQUENCIA_DO_MESMO_NAIPE (A‑2‑3‑4‑5)")
+    void sequenciaMesmoNaipeBaixa() {
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.AS, ValorCarta.DOIS,
+                ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
+        List<Naipe> naipes = Collections.nCopies(5, Naipe.COPAS);
+        assertClassificacao(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, valores, naipes);
     }
 
     @Test
-    void sequenciaRealDoMesmoNaipe() {
-        List<ValorCarta> valores = List.of(ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI, ValorCarta.AS);
-        List<Naipe> naipes = List.of(Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.SEQUENCIA_REAL_DO_MESMO_NAIPE, mao.classificar());
+    @DisplayName("SEQUENCIA_DO_MESMO_NAIPE (7‑8‑9‑10‑J)")
+    void sequenciaMesmoNaipeIntermediaria() {
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.SETE, ValorCarta.OITO,
+                ValorCarta.NOVE, ValorCarta.DEZ, ValorCarta.VALETE);
+        List<Naipe> naipes = Collections.nCopies(5, Naipe.OUROS);
+        assertClassificacao(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, valores, naipes);
     }
 
     @Test
-    void sequenciaDoMesmoNaipeSemAsAlto() {
-        List<ValorCarta> valores = List.of(ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO, ValorCarta.SEIS, ValorCarta.SETE);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, mao.classificar());
-    }
-
-    @Test
-    void sequenciaDoMesmoNaipeComAsBaixo() {
-        List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
-        List<Naipe> naipes = List.of(Naipe.OUROS, Naipe.OUROS, Naipe.OUROS, Naipe.OUROS, Naipe.OUROS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, mao.classificar());
-    }
-
-    @Test
+    @DisplayName("QUADRA")
     void quadra() {
-        List<ValorCarta> valores = List.of(ValorCarta.REI, ValorCarta.REI, ValorCarta.REI, ValorCarta.REI, ValorCarta.AS);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.QUADRA, mao.classificar());
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.REI, ValorCarta.REI,
+                ValorCarta.REI, ValorCarta.REI, ValorCarta.AS);
+        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS,
+                Naipe.ESPADAS, Naipe.COPAS);
+        assertClassificacao(ClassificacaoMao.QUADRA, valores, naipes);
     }
 
     @Test
+    @DisplayName("TRINCA_E_PAR (Full House)")
     void trincaEPar() {
-        List<ValorCarta> valores = List.of(ValorCarta.NOVE, ValorCarta.NOVE, ValorCarta.NOVE, ValorCarta.DAMA, ValorCarta.DAMA);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.COPAS, Naipe.OUROS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.TRINCA_E_PAR, mao.classificar());
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.DAMA, ValorCarta.DAMA,
+                ValorCarta.DAMA, ValorCarta.CINCO, ValorCarta.CINCO);
+        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS,
+                Naipe.COPAS, Naipe.OUROS);
+        assertClassificacao(ClassificacaoMao.TRINCA_E_PAR, valores, naipes);
     }
 
     @Test
-    void cincoDoMesmoNaipeSemSequencia() {
-        List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.TRES, ValorCarta.SEIS, ValorCarta.NOVE, ValorCarta.REI);
-        List<Naipe> naipes = List.of(Naipe.PAUS, Naipe.PAUS, Naipe.PAUS, Naipe.PAUS, Naipe.PAUS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.CINCO_DO_MESMO_NAIPE, mao.classificar());
+    @DisplayName("CINCO_DO_MESMO_NAIPE sem sequência")
+    void cincoMesmoNaipe() {
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.AS, ValorCarta.TRES,
+                ValorCarta.SEIS, ValorCarta.NOVE, ValorCarta.REI);
+        List<Naipe> naipes = Collections.nCopies(5, Naipe.PAUS);
+        assertClassificacao(ClassificacaoMao.CINCO_DO_MESMO_NAIPE, valores, naipes);
     }
 
     @Test
-    void sequenciaComNaipesMisturados() {
-        List<ValorCarta> valores = List.of(ValorCarta.SEIS, ValorCarta.SETE, ValorCarta.OITO, ValorCarta.NOVE, ValorCarta.DEZ);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.COPAS, Naipe.PAUS, Naipe.ESPADAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.SEQUENCIA, mao.classificar());
+    @DisplayName("SEQUENCIA (mistura de naipes)")
+    void sequenciaMisturada() {
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.NOVE, ValorCarta.DEZ,
+                ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI);
+        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS,
+                Naipe.ESPADAS, Naipe.COPAS);
+        assertClassificacao(ClassificacaoMao.SEQUENCIA, valores, naipes);
     }
 
     @Test
-    void trincaSemPar() {
-        List<ValorCarta> valores = List.of(ValorCarta.QUATRO, ValorCarta.QUATRO, ValorCarta.QUATRO, ValorCarta.AS, ValorCarta.DOIS);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.TRINCA, mao.classificar());
+    @DisplayName("TRINCA")
+    void trinca() {
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.QUATRO, ValorCarta.QUATRO,
+                ValorCarta.QUATRO, ValorCarta.SEIS, ValorCarta.NOVE);
+        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS,
+                Naipe.COPAS, Naipe.OUROS);
+        assertClassificacao(ClassificacaoMao.TRINCA, valores, naipes);
     }
 
     @Test
+    @DisplayName("DOIS_PARES")
     void doisPares() {
-        List<ValorCarta> valores = List.of(ValorCarta.CINCO, ValorCarta.CINCO, ValorCarta.NOVE, ValorCarta.NOVE, ValorCarta.REI);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.DOIS_PARES, mao.classificar());
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.AS, ValorCarta.AS,
+                ValorCarta.DEZ, ValorCarta.DEZ, ValorCarta.TRES);
+        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, Naipe.OUROS,
+                Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+        assertClassificacao(ClassificacaoMao.DOIS_PARES, valores, naipes);
     }
 
     @Test
+    @DisplayName("UM_PAR")
     void umPar() {
-        List<ValorCarta> valores = List.of(ValorCarta.SEIS, ValorCarta.SEIS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.AS);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.UM_PAR, mao.classificar());
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.SEIS, ValorCarta.SEIS,
+                ValorCarta.NOVE, ValorCarta.VALETE, ValorCarta.REI);
+        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, Naipe.OUROS,
+                Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+        assertClassificacao(ClassificacaoMao.UM_PAR, valores, naipes);
     }
 
     @Test
+    @DisplayName("CARTA_ALTA")
     void cartaAlta() {
-        List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.TRES, ValorCarta.CINCO, ValorCarta.SETE, ValorCarta.NOVE);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.CARTA_ALTA, mao.classificar());
+        List<ValorCarta> valores = Arrays.asList(ValorCarta.DOIS, ValorCarta.CINCO,
+                ValorCarta.NOVE, ValorCarta.VALETE, ValorCarta.REI);
+        List<Naipe> naipes = Arrays.asList(Naipe.COPAS, Naipe.OUROS,
+                Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
+        assertClassificacao(ClassificacaoMao.CARTA_ALTA, valores, naipes);
     }
 
     @Test
-    void prioridadeSequenciaRealSobreSequenciaDoMesmoNaipe() {
-        // mesma combinação que seria sequencia do mesmo naipe, mas inclui o ás alto
-        List<ValorCarta> valores = List.of(ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI, ValorCarta.AS);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS, Naipe.COPAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.SEQUENCIA_REAL_DO_MESMO_NAIPE, mao.classificar());
-    }
-
-    @Test
-    void prioridadeSequenciaSobreFlush() {
-        // cinco do mesmo naipe e também sequência, deve ser sequência do mesmo naipe
-        List<ValorCarta> valores = List.of(ValorCarta.NOVE, ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI);
-        List<Naipe> naipes = List.of(Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.SEQUENCIA_DO_MESMO_NAIPE, mao.classificar());
-    }
-
-    @Test
-    void sequenciaBaixaComAs() {
-        List<ValorCarta> valores = List.of(ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-        Mao mao = criarMao(valores, naipes);
-        assertEquals(ClassificacaoMao.SEQUENCIA, mao.classificar());
-    }
-
-    @Test
-    void naoSequenciaQuandoAsIntermediario() {
-        List<ValorCarta> valores = List.of(ValorCarta.NOVE, ValorCarta.DEZ, ValorCarta.AS, ValorCarta.DOIS, ValorCarta.TRES);
-        List<Naipe> naipes = List.of(Naipe.COPAS, Naipe.OUROS, Naipe.PAUS, Naipe.ESPADAS, Naipe.COPAS);
-        Mao mao = criarMao(valores, naipes);
-        // não forma sequência, nem par, nem flush
-        assertEquals(ClassificacaoMao.CARTA_ALTA, mao.classificar());
-    }
-
-    @Test
-    void ordemDosElementosNaoAfetaClassificacao() {
-        List<ValorCarta> valoresOriginal = List.of(ValorCarta.DEZ, ValorCarta.VALETE, ValorCarta.DAMA, ValorCarta.REI, ValorCarta.AS);
-        List<Naipe> naipesOriginal = List.of(Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS);
+    @DisplayName("Classificação invariável a reordenação")
+    void reordenacaoMantemClassificacao() {
+        List<ValorCarta> valoresOriginal = Arrays.asList(ValorCarta.AS, ValorCarta.DOIS,
+                ValorCarta.TRES, ValorCarta.QUATRO, ValorCarta.CINCO);
+        List<Naipe> naipesOriginal = Collections.nCopies(5, Naipe.COPAS);
         Mao maoOriginal = criarMao(valoresOriginal, naipesOriginal);
         ClassificacaoMao esperado = maoOriginal.classificar();
 
-        // reordena mantendo pares valor/naipe
-        List<ValorCarta> valoresReordenado = List.of(ValorCarta.AS, ValorCarta.DEZ, ValorCarta.REI, ValorCarta.DAMA, ValorCarta.VALETE);
-        List<Naipe> naipesReordenado = List.of(Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS, Naipe.ESPADAS);
-        Mao maoReordenado = criarMao(valoresReordenado, naipesReordenado);
-        assertEquals(esperado, maoReordenado.classificar());
+        List<ValorCarta> valoresReord = new ArrayList<>(valoresOriginal);
+        List<Naipe> naipesReord = new ArrayList<>(naipesOriginal);
+        Collections.shuffle(valoresReord);
+        Collections.shuffle(naipesReord);
+        Mao maoReord = criarMao(valoresReord, naipesReord);
+        assertEquals(esperado, maoReord.classificar(),
+                "A classificação deve ser independente da ordem de inserção");
     }
 }

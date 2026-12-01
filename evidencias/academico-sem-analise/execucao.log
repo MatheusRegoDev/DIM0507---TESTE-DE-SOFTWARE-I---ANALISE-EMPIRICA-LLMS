@@ -27,11 +27,11 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running br.com.academico.SuiteSemAnalise
-[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.623 s -- in br.com.academico.SuiteSemAnalise
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.470 s -- in br.com.academico.SuiteSemAnalise
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0
 [INFO] 
 [INFO] 
 [INFO] --- jar:3.5.0:jar (default-jar) @ GeraldoLucas-MarceloJose-MatheusRodrigues ---
@@ -91,13 +91,13 @@
 [INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.11.4 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
 [INFO] Mutating from /home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/classes
 [INFO] Replacing properties in argLine -javaagent:/home/glucas/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/jacoco-academico-sem-analise.exec,append=false
-19:12:39 PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
-19:12:39 PIT >> INFO : Created 1 mutation test units in pre scan
-19:12:40 PIT >> INFO : Sending 1 test classes to minion
-19:12:40 PIT >> INFO : Sent tests to minion
-/-\|/-\|/-\|/-\|/-\|/-\|/19:12:41 PIT >> INFO : Calculated coverage in 1 seconds.
-19:12:41 PIT >> INFO : Created 1 mutation test units
-/19:12:45 PIT >> INFO : Completed in 5 seconds
+20:08:37 PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+20:08:38 PIT >> INFO : Created 1 mutation test units in pre scan
+20:08:38 PIT >> INFO : Sending 1 test classes to minion
+20:08:38 PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|20:08:39 PIT >> INFO : Calculated coverage in 1 seconds.
+20:08:39 PIT >> INFO : Created 1 mutation test units
+/20:08:43 PIT >> INFO : Completed in 5 seconds
 ================================================================================
 - Mutators
 ================================================================================
@@ -108,8 +108,8 @@
 > NO_COVERAGE 0 
 --------------------------------------------------------------------------------
 > org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
->> Generated 10 Killed 3 (30%)
-> KILLED 3 SURVIVED 7 TIMED_OUT 0 NON_VIABLE 0 
+>> Generated 10 Killed 0 (0%)
+> KILLED 0 SURVIVED 10 TIMED_OUT 0 NON_VIABLE 0 
 > MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
 > NO_COVERAGE 0 
 --------------------------------------------------------------------------------
@@ -140,9 +140,9 @@
 - Statistics
 ================================================================================
 >> Line Coverage (for mutated classes only): 22/23 (96%)
->> Generated 27 mutations Killed 20 (74%)
->> Mutations with no coverage 0. Test strength 74%
->> Ran 164 tests (6.07 tests per mutation)
+>> Generated 27 mutations Killed 17 (63%)
+>> Mutations with no coverage 0. Test strength 63%
+>> Ran 98 tests (3.63 tests per mutation)
 Enhanced functionality available at https://www.arcmutate.com/
 [INFO] 
 [INFO] --- exec:3.5.0:exec (detect-test-smells) @ GeraldoLucas-MarceloJose-MatheusRodrigues ---
@@ -154,12 +154,12 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
   "commit": "e89ce1a28d56db314d159e8957591aef6002173d",
   "adaptacao": "junit5-magic-zero-v1",
   "arquivos": 1,
-  "metodos": 14,
+  "metodos": 11,
   "metodos_por_classe": {
-    "br.com.academico.SuiteSemAnalise": 14
+    "br.com.academico.SuiteSemAnalise": 11
   },
   "ocorrencias": {
-    "Assertion Roulette": 4,
+    "Assertion Roulette": 6,
     "Conditional Test Logic": 0,
     "Constructor Initialization": 0,
     "Default Test": 0,
@@ -173,19 +173,19 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
     "Verbose Test": 0,
     "Sleepy Test": 0,
     "Eager Test": 0,
-    "Lazy Test": 14,
+    "Lazy Test": 11,
     "Duplicate Assert": 0,
     "Unknown Test": 0,
-    "IgnoredTest": 0,
+    "IgnoredTest": 11,
     "Resource Optimism": 0,
     "Magic Number Test": 0,
     "Dependent Test": 0
   },
-  "total_ocorrencias": 18
+  "total_ocorrencias": 28
 }
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  16.886 s
-[INFO] Finished at: 2026-12-01T19:12:46-03:00
+[INFO] Total time:  14.027 s
+[INFO] Finished at: 2026-12-01T20:08:44-03:00
 [INFO] ------------------------------------------------------------------------

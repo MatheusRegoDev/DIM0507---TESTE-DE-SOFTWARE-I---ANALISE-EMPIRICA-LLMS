@@ -27,7 +27,7 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running br.com.academico.SuiteCompleta
-[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.389 s -- in br.com.academico.SuiteCompleta
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.593 s -- in br.com.academico.SuiteCompleta
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -91,13 +91,13 @@
 [INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.11.4 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
 [INFO] Mutating from /home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/classes
 [INFO] Replacing properties in argLine -javaagent:/home/glucas/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/jacoco-academico-completa.exec,append=false
-19:11:30 PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
-19:11:31 PIT >> INFO : Created 1 mutation test units in pre scan
-19:11:31 PIT >> INFO : Sending 1 test classes to minion
-19:11:31 PIT >> INFO : Sent tests to minion
-/-\|/-\|/-\|/-\|/-\|/-\|/-19:11:32 PIT >> INFO : Calculated coverage in 1 seconds.
-19:11:32 PIT >> INFO : Created 1 mutation test units
-/19:11:36 PIT >> INFO : Completed in 5 seconds
+20:07:50 PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+20:07:50 PIT >> INFO : Created 1 mutation test units in pre scan
+20:07:51 PIT >> INFO : Sending 1 test classes to minion
+20:07:51 PIT >> INFO : Sent tests to minion
+/-\|/-\|/-\|/-\|/-\|/-\|/-20:07:52 PIT >> INFO : Calculated coverage in 1 seconds.
+20:07:52 PIT >> INFO : Created 1 mutation test units
+/20:07:55 PIT >> INFO : Completed in 5 seconds
 ================================================================================
 - Mutators
 ================================================================================
@@ -108,8 +108,8 @@
 > NO_COVERAGE 0 
 --------------------------------------------------------------------------------
 > org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator
->> Generated 10 Killed 5 (50%)
-> KILLED 5 SURVIVED 5 TIMED_OUT 0 NON_VIABLE 0 
+>> Generated 10 Killed 9 (90%)
+> KILLED 9 SURVIVED 1 TIMED_OUT 0 NON_VIABLE 0 
 > MEMORY_ERROR 0 NOT_STARTED 0 STARTED 0 RUN_ERROR 0 
 > NO_COVERAGE 0 
 --------------------------------------------------------------------------------
@@ -132,17 +132,17 @@
 > scan classpath : < 1 second
 > coverage and dependency analysis : 1 seconds
 > build mutation tests : < 1 second
-> run mutation analysis : 4 seconds
+> run mutation analysis : 3 seconds
 --------------------------------------------------------------------------------
-> Total  : 5 seconds
+> Total  : 4 seconds
 --------------------------------------------------------------------------------
 ================================================================================
 - Statistics
 ================================================================================
 >> Line Coverage (for mutated classes only): 22/23 (96%)
->> Generated 27 mutations Killed 22 (81%)
->> Mutations with no coverage 0. Test strength 81%
->> Ran 149 tests (5.52 tests per mutation)
+>> Generated 27 mutations Killed 26 (96%)
+>> Mutations with no coverage 0. Test strength 96%
+>> Ran 112 tests (4.15 tests per mutation)
 Enhanced functionality available at https://www.arcmutate.com/
 [INFO] 
 [INFO] --- exec:3.5.0:exec (detect-test-smells) @ GeraldoLucas-MarceloJose-MatheusRodrigues ---
@@ -154,12 +154,12 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
   "commit": "e89ce1a28d56db314d159e8957591aef6002173d",
   "adaptacao": "junit5-magic-zero-v1",
   "arquivos": 1,
-  "metodos": 26,
+  "metodos": 21,
   "metodos_por_classe": {
-    "br.com.academico.SuiteCompleta": 26
+    "br.com.academico.SuiteCompleta": 21
   },
   "ocorrencias": {
-    "Assertion Roulette": 7,
+    "Assertion Roulette": 1,
     "Conditional Test Logic": 0,
     "Constructor Initialization": 0,
     "Default Test": 0,
@@ -172,20 +172,20 @@ SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further detail
     "Sensitive Equality": 0,
     "Verbose Test": 0,
     "Sleepy Test": 0,
-    "Eager Test": 6,
-    "Lazy Test": 31,
-    "Duplicate Assert": 1,
+    "Eager Test": 1,
+    "Lazy Test": 23,
+    "Duplicate Assert": 0,
     "Unknown Test": 0,
     "IgnoredTest": 0,
     "Resource Optimism": 0,
-    "Magic Number Test": 1,
+    "Magic Number Test": 0,
     "Dependent Test": 0
   },
-  "total_ocorrencias": 46
+  "total_ocorrencias": 25
 }
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  14.841 s
-[INFO] Finished at: 2026-12-01T19:11:38-03:00
+[INFO] Total time:  15.086 s
+[INFO] Finished at: 2026-12-01T20:07:56-03:00
 [INFO] ------------------------------------------------------------------------

@@ -3,12 +3,12 @@
   "commit": "e89ce1a28d56db314d159e8957591aef6002173d",
   "adaptacao": "junit5-magic-zero-v1",
   "arquivos": 1,
-  "metodos": 14,
+  "metodos": 11,
   "metodos_por_classe": {
-    "br.com.academico.SuiteSemAnalise": 14
+    "br.com.academico.SuiteSemAnalise": 11
   },
   "ocorrencias": {
-    "Assertion Roulette": 4,
+    "Assertion Roulette": 6,
     "Conditional Test Logic": 0,
     "Constructor Initialization": 0,
     "Default Test": 0,
@@ -22,13 +22,13 @@
     "Verbose Test": 0,
     "Sleepy Test": 0,
     "Eager Test": 0,
-    "Lazy Test": 14,
+    "Lazy Test": 11,
     "Duplicate Assert": 0,
     "Unknown Test": 0,
-    "IgnoredTest": 0,
+    "IgnoredTest": 11,
     "Resource Optimism": 0,
     "Magic Number Test": 0,
     "Dependent Test": 0
   },
-  "total_ocorrencias": 18
+  "total_ocorrencias": 28
 }

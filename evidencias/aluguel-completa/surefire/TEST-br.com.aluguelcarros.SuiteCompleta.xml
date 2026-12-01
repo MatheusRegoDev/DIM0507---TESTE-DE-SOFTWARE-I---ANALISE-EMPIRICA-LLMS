@@ -1,87 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.com.aluguelcarros.SuiteCompleta" time="0.47" tests="30" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="br.com.aluguelcarros.SuiteCompleta" time="0.301" tests="28" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="21"/>
     <property name="sun.jnu.encoding" value="UTF-8"/>
-    <property name="java.class.path" value="/home/matheus/Documentos/Materiais - UFRN/Teste de Software - I/Atividade/analise-empirica-llms-main/target/test-classes:/home/matheus/Documentos/Materiais - UFRN/Teste de Software - I/Atividade/analise-empirica-llms-main/target/classes:/home/matheus/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/home/matheus/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/home/matheus/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/matheus/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/home/matheus/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/matheus/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/home/matheus/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/home/matheus/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:/home/matheus/.m2/repository/org/assertj/assertj-core/3.27.6/assertj-core-3.27.6.jar:/home/matheus/.m2/repository/net/bytebuddy/byte-buddy/1.17.7/byte-buddy-1.17.7.jar:"/>
-    <property name="java.vm.vendor" value="Amazon.com Inc."/>
+    <property name="java.class.path" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/test-classes:/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/classes:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/home/glucas/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/glucas/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/home/glucas/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/home/glucas/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:/home/glucas/.m2/repository/org/assertj/assertj-core/3.27.6/assertj-core-3.27.6.jar:/home/glucas/.m2/repository/net/bytebuddy/byte-buddy/1.17.7/byte-buddy-1.17.7.jar:"/>
+    <property name="java.vm.vendor" value="Ubuntu"/>
     <property name="sun.arch.data.model" value="64"/>
-    <property name="java.vendor.url" value="https://aws.amazon.com/corretto/"/>
+    <property name="java.vendor.url" value="https://ubuntu.com/"/>
     <property name="os.name" value="Linux"/>
     <property name="java.vm.specification.version" value="21"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="user.country" value="BR"/>
-    <property name="sun.boot.library.path" value="/home/matheus/.sdkman/candidates/java/21.0.11-amzn/lib"/>
-    <property name="sun.java.command" value="/home/matheus/Documentos/Materiais - UFRN/Teste de Software - I/Atividade/analise-empirica-llms-main/target/surefire/surefirebooter-20261201104324106_3.jar /home/matheus/Documentos/Materiais - UFRN/Teste de Software - I/Atividade/analise-empirica-llms-main/target/surefire 2026-12-01T10-43-23_888-jvmRun1 surefire-20261201104324106_1tmp surefire_0-20261201104324106_2tmp"/>
+    <property name="sun.boot.library.path" value="/usr/lib/jvm/java-21-openjdk-amd64/lib"/>
+    <property name="sun.java.command" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/surefire/surefirebooter-20261201200445360_3.jar /home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/surefire 2026-12-01T20-04-45_161-jvmRun1 surefire-20261201200445360_1tmp surefire_0-20261201200445360_2tmp"/>
     <property name="jdk.debug" value="release"/>
-    <property name="surefire.test.class.path" value="/home/matheus/Documentos/Materiais - UFRN/Teste de Software - I/Atividade/analise-empirica-llms-main/target/test-classes:/home/matheus/Documentos/Materiais - UFRN/Teste de Software - I/Atividade/analise-empirica-llms-main/target/classes:/home/matheus/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/home/matheus/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/home/matheus/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/matheus/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/home/matheus/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/matheus/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/home/matheus/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/home/matheus/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:/home/matheus/.m2/repository/org/assertj/assertj-core/3.27.6/assertj-core-3.27.6.jar:/home/matheus/.m2/repository/net/bytebuddy/byte-buddy/1.17.7/byte-buddy-1.17.7.jar:"/>
+    <property name="surefire.test.class.path" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/test-classes:/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/classes:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter/5.11.4/junit-jupiter-5.11.4.jar:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.11.4/junit-jupiter-api-5.11.4.jar:/home/glucas/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/home/glucas/.m2/repository/org/junit/platform/junit-platform-commons/1.11.4/junit-platform-commons-1.11.4.jar:/home/glucas/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.11.4/junit-jupiter-params-5.11.4.jar:/home/glucas/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.11.4/junit-jupiter-engine-5.11.4.jar:/home/glucas/.m2/repository/org/junit/platform/junit-platform-engine/1.11.4/junit-platform-engine-1.11.4.jar:/home/glucas/.m2/repository/org/assertj/assertj-core/3.27.6/assertj-core-3.27.6.jar:/home/glucas/.m2/repository/net/bytebuddy/byte-buddy/1.17.7/byte-buddy-1.17.7.jar:"/>
     <property name="sun.cpu.endian" value="little"/>
-    <property name="user.home" value="/home/matheus"/>
+    <property name="user.home" value="/home/glucas"/>
     <property name="user.language" value="pt"/>
     <property name="java.specification.vendor" value="Oracle Corporation"/>
-    <property name="java.version.date" value="2026-04-21"/>
-    <property name="java.home" value="/home/matheus/.sdkman/candidates/java/21.0.11-amzn"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="/usr/lib/jvm/java-21-openjdk-amd64"/>
     <property name="file.separator" value="/"/>
-    <property name="basedir" value="/home/matheus/Documentos/Materiais - UFRN/Teste de Software - I/Atividade/analise-empirica-llms-main"/>
+    <property name="basedir" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS"/>
     <property name="java.vm.compressedOopsMode" value="Zero based"/>
     <property name="line.separator" value="&#10;"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
-    <property name="surefire.real.class.path" value="/home/matheus/Documentos/Materiais - UFRN/Teste de Software - I/Atividade/analise-empirica-llms-main/target/surefire/surefirebooter-20261201104324106_3.jar"/>
+    <property name="surefire.real.class.path" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS/target/surefire/surefirebooter-20261201200445360_3.jar"/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
-    <property name="java.runtime.version" value="21.0.11+10-LTS"/>
-    <property name="user.name" value="matheus"/>
+    <property name="java.runtime.version" value="21.0.13.1+2-1-26.04.1-Ubuntu"/>
+    <property name="user.name" value="glucas"/>
     <property name="stdout.encoding" value="UTF-8"/>
     <property name="path.separator" value=":"/>
     <property name="os.version" value="7.0.0-44-generic"/>
     <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
     <property name="file.encoding" value="UTF-8"/>
     <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
-    <property name="java.vendor.version" value="Corretto-21.0.11.10.1"/>
-    <property name="localRepository" value="/home/matheus/.m2/repository"/>
-    <property name="java.vendor.url.bug" value="https://github.com/corretto/corretto-21/issues/"/>
+    <property name="localRepository" value="/home/glucas/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://bugs.launchpad.net/ubuntu/+source/openjdk-21"/>
     <property name="java.io.tmpdir" value="/tmp"/>
-    <property name="java.version" value="21.0.11"/>
-    <property name="user.dir" value="/home/matheus/Documentos/Materiais - UFRN/Teste de Software - I/Atividade/analise-empirica-llms-main"/>
+    <property name="java.version" value="21.0.13.1"/>
+    <property name="user.dir" value="/home/glucas/TestesDeSoftware/DIM0507---TESTE-DE-SOFTWARE-I---ANALISE-EMPIRICA-LLMS"/>
     <property name="os.arch" value="amd64"/>
     <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
     <property name="native.encoding" value="UTF-8"/>
-    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.library.path" value="/usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib"/>
     <property name="java.vm.info" value="mixed mode, sharing"/>
     <property name="stderr.encoding" value="UTF-8"/>
-    <property name="java.vendor" value="Amazon.com Inc."/>
-    <property name="java.vm.version" value="21.0.11+10-LTS"/>
+    <property name="java.vendor" value="Ubuntu"/>
+    <property name="java.vm.version" value="21.0.13.1+2-1-26.04.1-Ubuntu"/>
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="65.0"/>
   </properties>
-  <testcase name="deveLancarNullPointerExceptionQuandoNivelNulo" classname="br.com.aluguelcarros.SuiteCompleta" time="0.083"/>
-  <testcase name="excedenteAcimaDe300KmCobra1_50PorKm" classname="br.com.aluguelcarros.SuiteCompleta" time="0.019"/>
-  <testcase name="deveCalcularValorDiariaSemDescontos(CategoriaVeiculo)[1]" classname="br.com.aluguelcarros.SuiteCompleta" time="0.024"/>
-  <testcase name="deveCalcularValorDiariaSemDescontos(CategoriaVeiculo)[2]" classname="br.com.aluguelcarros.SuiteCompleta" time="0.004"/>
-  <testcase name="deveCalcularValorDiariaSemDescontos(CategoriaVeiculo)[3]" classname="br.com.aluguelcarros.SuiteCompleta" time="0.005"/>
-  <testcase name="fidelidadeOuroApos5DiariasSemAtrasoAnterior" classname="br.com.aluguelcarros.SuiteCompleta" time="0.005"/>
-  <testcase name="atraso3HorasCobra20PorHora" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="fidelidadePrataApos7DiariasSemAtrasoAnterior" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="seguroCompletoCustoPorDiaria" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="deveLancarIllegalArgumentExceptionQuandoNumeroDiariasZero" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="semSeguroCustoZero" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="atraso2HorasCobra20PorHora" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="descontoDuracao5Porcento" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="casoComplexoComTodosComponentes" classname="br.com.aluguelcarros.SuiteCompleta" time="0.004"/>
-  <testcase name="atraso4HorasCobraUmaDiaria" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
-  <testcase name="atrasoAte1HoraIsento" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="fidelidadeNaoAplicadaQuandoAtrasoAnterior" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
-  <testcase name="seguroBasicoCustoPorDiaria" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="descontoDuracao15Porcento" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
-  <testcase name="deveLancarNullPointerExceptionQuandoSeguroNulo" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="atrasoMaisDe4HorasCobraUmaDiaria" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
-  <testcase name="excedente101a300KmCobra1_00PorKm" classname="br.com.aluguelcarros.SuiteCompleta" time="0.004"/>
-  <testcase name="dentroDaFranquiaNaoCobra" classname="br.com.aluguelcarros.SuiteCompleta" time="0.005"/>
-  <testcase name="deveLancarIllegalArgumentExceptionQuandoQuilometragemNegativa" classname="br.com.aluguelcarros.SuiteCompleta" time="0.004"/>
-  <testcase name="descontoDuracao10Porcento" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
-  <testcase name="deveLancarNullPointerExceptionQuandoCategoriaNula" classname="br.com.aluguelcarros.SuiteCompleta" time="0.004"/>
-  <testcase name="escalaDoResultadoSempreComDuasCasasDecimais" classname="br.com.aluguelcarros.SuiteCompleta" time="0.006"/>
-  <testcase name="deveLancarIllegalArgumentExceptionQuandoHorasAtrasoNegativas" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
-  <testcase name="excedenteAte100KmCobra0_80PorKm" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
-  <testcase name="fidelidadeNaoAplicadaParaNivelComum" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="nullSeguroThrowsNPE" classname="br.com.aluguelcarros.SuiteCompleta" time="0.069"/>
+  <testcase name="desconto15PorcentoAPartirDe15Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.017"/>
+  <testcase name="nullNivelThrowsNPE" classname="br.com.aluguelcarros.SuiteCompleta" time="0.005"/>
+  <testcase name="excedente101kmTarifa1_00" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="excedente100kmTarifa0_80" classname="br.com.aluguelcarros.SuiteCompleta" time="0.005"/>
+  <testcase name="numeroDiariasZeroThrowsIAE" classname="br.com.aluguelcarros.SuiteCompleta" time="0.01"/>
+  <testcase name="quilometragemNegativaThrowsIAE" classname="br.com.aluguelcarros.SuiteCompleta" time="0.008"/>
+  <testcase name="ouroSemFidelidadePorDiariasInsuficientes" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
+  <testcase name="seguroCompletoValorCorreto" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
+  <testcase name="semSeguroZero" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
+  <testcase name="exemploCompleto" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
+  <testcase name="desconto10PorcentoEntre7e14Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.004"/>
+  <testcase name="prataElegivelDesconto5Porcento" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
+  <testcase name="seguroBasicoValorCorreto" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
+  <testcase name="atrasoMuitoAltoCobraUmaDiariaInteiraMesmoComDescontos" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="desconto5PorcentoEntre3e6Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="semDescontoAte2Diarias" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="dentroDaFranquiaSemCusto" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="atraso4HorasCobraUmaDiariaInteira" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="nullCategoriaThrowsNPE" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
+  <testcase name="ouroElegivelDesconto10Porcento" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="escalaSempre2Casas" classname="br.com.aluguelcarros.SuiteCompleta" time="0.004"/>
+  <testcase name="atrasoNegativoThrowsIAE" classname="br.com.aluguelcarros.SuiteCompleta" time="0.004"/>
+  <testcase name="excedente301kmTarifa1_50" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="prataSemFidelidadePorAtrasoAnterior" classname="br.com.aluguelcarros.SuiteCompleta" time="0.002"/>
+  <testcase name="atraso0ou1Isento" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
+  <testcase name="atraso3HorasCobra20PorcentoPorHora" classname="br.com.aluguelcarros.SuiteCompleta" time="0.001"/>
+  <testcase name="atraso2HorasCobra20PorcentoPorHora" classname="br.com.aluguelcarros.SuiteCompleta" time="0.003"/>
 </testsuite>

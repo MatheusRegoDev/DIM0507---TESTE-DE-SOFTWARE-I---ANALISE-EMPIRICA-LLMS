@@ -1,9 +1,9 @@
 # Registro de execução
 
 - Perfil: poquer-completa
-- Consulta e tentativas: [metadados](tentativas/001/metadados.json) e [resposta bruta](tentativas/001/resposta.txt)
-- Estado final da geração: `ok` (`motivo_termino: stop`)
-- Ocorrências e decisões do grupo: a suíte foi gerada com nome de classe `MaoTest` e usou `List.of(..., null, ...)` em dois testes de elemento nulo, o que lançava `NullPointerException` antes de invocar o construtor `Mao`. A classe foi renomeada para `SuiteCompleta` e as listas com elemento nulo foram trocadas para `Arrays.asList(...)`, preservando todos os casos e asserções.
+- Consulta e tentativas: tentativa 1 (HTTP 429) em [metadados 001](tentativas/001/metadados.json); tentativa 2 (`ok`) em [metadados 002](tentativas/002/metadados.json) e [resposta bruta](tentativas/002/resposta.txt)
+- Estado final da geração: `ok` (`motivo_termino: stop`, na tentativa 2 após HTTP 429 com espera automática)
+- Ocorrências e decisões do grupo: a suíte foi gerada como `MaoTest` com `@Nested` e redeclarou as variáveis locais `cinco` e `quatro` no mesmo escopo em `tamanhoInvalido`. Nenhum oráculo precisou ser corrigido; foram aplicados apenas os ajustes mínimos de compilação e integração.
 
 ## Arquivos do perfil
 
@@ -24,5 +24,6 @@ Nenhum arquivo indisponível.
 
 | Caso ou método | Situação original | Alteração ou exclusão | Motivo e regra da especificação, se aplicável |
 |---|---|---|---|
-| `SuiteCompleta` (classe) | Declarada como `MaoTest` | Renomeada para `SuiteCompleta` | O perfil Maven `poquer-completa` inclui `br/com/poquer/SuiteCompleta.java`; com outro nome de classe o Surefire não encontrava testes. |
-| `deveLancarNullPointerExceptionQuandoAlgumValorEhNulo` e `deveLancarNullPointerExceptionQuandoAlgumNaipeEhNulo` | Criavam listas com `List.of(..., null, ...)` | Substituído `List.of(...)` por `Arrays.asList(...)` nas listas com elemento nulo | `List.of` não aceita `null` e lançava `NullPointerException` antes de `assertThrows` executar `new Mao(...)`. A especificação exige que `Mao` rejeite elemento nulo com `NullPointerException`. |
+| `SuiteCompleta` (classe) | Declarada como `MaoTest` | Renomeada para `SuiteCompleta` | O perfil Maven `poquer-completa` executa `br/com/poquer/SuiteCompleta.java`. |
+| `tamanhoInvalido` | Redeclarava variáveis locais `cinco` e `quatro` no mesmo método | Renomeado o segundo par para `cincoValores` e `quatroNaipes` | Ajuste mínimo de compilação Java; entradas e asserções preservadas. |
+| Estrutura da suíte | Classes `@Nested` | Métodos promovidos ao nível da classe | Ajuste de integração para o parser do tsDetect, que não conta métodos de classes internas. Casos e asserções preservados. |

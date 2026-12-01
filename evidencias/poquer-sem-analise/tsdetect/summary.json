@@ -3,9 +3,9 @@
   "commit": "e89ce1a28d56db314d159e8957591aef6002173d",
   "adaptacao": "junit5-magic-zero-v1",
   "arquivos": 1,
-  "metodos": 16,
+  "metodos": 17,
   "metodos_por_classe": {
-    "br.com.poquer.SuiteSemAnalise": 16
+    "br.com.poquer.SuiteSemAnalise": 17
   },
   "ocorrencias": {
     "Assertion Roulette": 3,

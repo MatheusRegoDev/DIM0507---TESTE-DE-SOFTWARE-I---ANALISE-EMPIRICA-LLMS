@@ -1,9 +1,9 @@
 {
   "perfil": "academico-sem-especificacao",
   "tentativa": 1,
-  "inicio_utc": "2026-12-01T22:03:03.345680+00:00",
+  "inicio_utc": "2026-12-01T22:57:44.430451+00:00",
   "endpoint": "https://api.groq.com/openai/v1/chat/completions",
-  "requisicao_sha256": "f6c67589a996a3b0ad1ce70ebeb27a59f8fadd1dc62bd33a807de3ca5d8e0fb3",
+  "requisicao_sha256": "5c9355b4ca88a88cf9ca60fa6308b71f8e362f715181226debab8a2e015847ad",
   "cabecalhos_requisicao": {
     "Content-Type": "application/json",
     "User-Agent": "analise-empirica-testes-llms/1.0"
@@ -11,35 +11,35 @@
   "evidencia": "academico-sem-especificacao/tentativas/001",
   "http": 200,
   "cabecalhos": {
-    "date": "Tue, 01 Dec 2026 22:03:32 GMT",
+    "date": "Tue, 01 Dec 2026 22:58:32 GMT",
     "content-type": "application/json",
     "x-ratelimit-limit-requests": "1000",
     "x-ratelimit-limit-tokens": "8000",
-    "x-ratelimit-remaining-requests": "993",
-    "x-ratelimit-remaining-tokens": "3543",
-    "x-ratelimit-reset-requests": "10m4.8s",
-    "x-ratelimit-reset-tokens": "33.427s",
-    "x-request-id": "req_01m8st4n7pebcrgt1wwc4kj4k4"
+    "x-ratelimit-remaining-requests": "989",
+    "x-ratelimit-remaining-tokens": "2234",
+    "x-ratelimit-reset-requests": "15m50.4s",
+    "x-ratelimit-reset-tokens": "43.245s",
+    "x-request-id": "req_01m8sx9cznebab1nh6z9pmtcxm"
   },
   "credencial_omitida": false,
-  "resposta_sha256": "75479ea3642d6191aa0489fee60e4f5957c746892b9bdafe13dfdc7fc596c1a8",
-  "id_resposta": "chatcmpl-5e848949-c9e3-4d30-b02d-4c8ec2ba8f16",
+  "resposta_sha256": "04aae60ad1c7af497c82c2d52e3d5364c1d9a4d4e82d8014ae79c4c556754394",
+  "id_resposta": "chatcmpl-c044b1c8-d7ec-4f9c-923d-7a2dbad85177",
   "modelo_retornado": "openai/gpt-oss-120b",
-  "system_fingerprint": "fp_267e812a3a",
+  "system_fingerprint": "fp_86dc843b12",
   "uso": {
-    "queue_time": 0.19140886,
-    "prompt_tokens": 2870,
-    "prompt_time": 0.161102426,
-    "completion_tokens": 2500,
-    "completion_time": 5.27553171,
-    "total_tokens": 5370,
-    "total_time": 5.436634136,
+    "queue_time": 0.307437956,
+    "prompt_tokens": 2726,
+    "prompt_time": 0.12499141,
+    "completion_tokens": 2249,
+    "completion_time": 4.703382243,
+    "total_tokens": 4975,
+    "total_time": 4.828373653,
     "completion_tokens_details": {
-      "reasoning_tokens": 51
+      "reasoning_tokens": 55
     }
   },
   "motivo_termino": "stop",
   "estado": "ok",
-  "fim_utc": "2026-12-01T22:03:32.219463+00:00",
-  "duracao_s": 28.874
+  "fim_utc": "2026-12-01T22:58:32.731389+00:00",
+  "duracao_s": 48.301
 }

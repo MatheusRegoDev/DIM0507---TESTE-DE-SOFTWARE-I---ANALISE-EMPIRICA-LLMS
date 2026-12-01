@@ -4,243 +4,188 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class ConsolidacaoParcialTest {
 
-    // Helper to compute expected rounded values (same logic as production)
-    private static BigDecimal round(Float v) {
-        return new BigDecimal(v.toString()).setScale(1, RoundingMode.HALF_UP);
+    /* ---------- validações de parâmetros ---------- */
+
+    @Test
+    @DisplayName("frequencia nula lança NullPointerException")
+    void nullFrequencia() {
+        assertThrows(NullPointerException.class,
+                () -> ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, null));
+    }
+
+    @ParameterizedTest(name = "frequencia {0} lança IllegalArgumentException")
+    @CsvSource({ "-1", "101" })
+    void frequenciaForaDoIntervalo(int freq) {
+        assertThrows(IllegalArgumentException.class,
+                () -> ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, freq));
     }
 
     @Nested
-    @DisplayName("Validações de parâmetros")
-    class Validations {
+    @DisplayName("validação das notas")
+    class NotaValidacao {
 
         @Test
-        @DisplayName("Frequência nula lança NullPointerException")
-        void nullFrequencia() {
-            assertThrows(NullPointerException.class,
-                    () -> ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, null));
-        }
-
-        @Test
-        @DisplayName("Nota nula em qualquer posição lança NullPointerException")
-        void nullNota1() {
+        void notaNulaPrimeira() {
             assertThrows(NullPointerException.class,
                     () -> ConsolidacaoParcial.consolidarParcialmente(null, 5f, 5f, 80));
         }
 
         @Test
-        void nullNota2() {
+        void notaNulaSegunda() {
             assertThrows(NullPointerException.class,
                     () -> ConsolidacaoParcial.consolidarParcialmente(5f, null, 5f, 80));
         }
 
         @Test
-        void nullNota3() {
+        void notaNulaTerceira() {
             assertThrows(NullPointerException.class,
                     () -> ConsolidacaoParcial.consolidarParcialmente(5f, 5f, null, 80));
         }
 
-        @Test
-        @DisplayName("Frequência fora do intervalo lança IllegalArgumentException")
-        void frequenciaNegativa() {
+        @ParameterizedTest(name = "nota {0} lança IllegalArgumentException")
+        @CsvSource({ "NaN", "Infinity", "-Infinity", "-0.1", "10.1" })
+        void notaInvalida(String valor) {
+            Float nota = Float.valueOf(valor);
             assertThrows(IllegalArgumentException.class,
-                    () -> ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, -1));
+                    () -> ConsolidacaoParcial.consolidarParcialmente(nota, 5f, 5f, 80));
         }
 
         @Test
-        void frequenciaAcimaDeCem() {
-            assertThrows(IllegalArgumentException.class,
-                    () -> ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, 101));
-        }
-
-        @Test
-        @DisplayName("Nota fora do intervalo lança IllegalArgumentException")
-        void notaMenorQueZero() {
-            assertThrows(IllegalArgumentException.class,
-                    () -> ConsolidacaoParcial.consolidarParcialmente(-0.1f, 5f, 5f, 80));
-        }
-
-        @Test
-        void notaMaiorQueDez() {
-            assertThrows(IllegalArgumentException.class,
-                    () -> ConsolidacaoParcial.consolidarParcialmente(5f, 10.1f, 5f, 80));
-        }
-
-        @Test
-        @DisplayName("Nota não finita lança IllegalArgumentException")
-        void notaNaN() {
-            assertThrows(IllegalArgumentException.class,
-                    () -> ConsolidacaoParcial.consolidarParcialmente(Float.NaN, 5f, 5f, 80));
-        }
-
-        @Test
-        void notaInfinita() {
-            assertThrows(IllegalArgumentException.class,
-                    () -> ConsolidacaoParcial.consolidarParcialmente(Float.POSITIVE_INFINITY, 5f, 5f, 80));
-        }
-    }
-
-    @Nested
-    @DisplayName("Arredondamento de notas e média")
-    class Rounding {
-
-        @Test
-        @DisplayName("Arredondamento para baixo (ex.: 4,24 -> 4,2)")
-        void roundDown() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(4.24f, 4.24f, 4.24f, 80);
-            // média = 4,2 -> REPF (freq >=75? false) -> REPF
-            assertEquals(SituacaoAcademica.REPF, s);
-        }
-
-        @Test
-        @DisplayName("Arredondamento exato .05 (ex.: 4,25 -> 4,3)")
-        void roundHalfUp() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(4.25f, 4.25f, 4.25f, 80);
-            // média = 4,3 -> REPF
-            assertEquals(SituacaoAcademica.REPF, s);
-        }
-
-        @Test
-        @DisplayName("Arredondamento para cima (ex.: 4,26 -> 4,3)")
-        void roundUp() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(4.26f, 4.26f, 4.26f, 80);
-            // média = 4,3 -> REPF
-            assertEquals(SituacaoAcademica.REPF, s);
-        }
-
-        @Test
-        @DisplayName("Média exatamente 3,0 produz REPF quando frequência insuficiente")
-        void mediaExactlyThreeInsufficientFreq() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(3f, 3f, 3f, 70);
-            assertEquals(SituacaoAcademica.REPF, s);
-        }
-
-        @Test
-        @DisplayName("Média exatamente 3,0 produz REP quando frequência suficiente")
-        void mediaExactlyThreeSufficientFreq() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(3f, 3f, 3f, 75);
-            assertEquals(SituacaoAcademica.REP, s);
-        }
-
-        @Test
-        @DisplayName("Média exatamente 5,0 e todas notas >=3 produz APRN")
-        void mediaExactlyFiveAllNotesOk() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, 80);
-            assertEquals(SituacaoAcademica.APRN, s);
-        }
-
-        @Test
-        @DisplayName("Média exatamente 5,0 com uma nota <3 produz REC")
-        void mediaFiveOneNoteBelowThree() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(2.9f, 6f, 6f, 80);
-            assertEquals(SituacaoAcademica.REC, s);
-        }
-
-        @Test
-        @DisplayName("Média exatamente 7,0 produz APR independentemente de menor nota")
-        void mediaExactlySeven() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(7f, 7f, 7f, 80);
-            assertEquals(SituacaoAcademica.APR, s);
-        }
-    }
-
-    @Nested
-    @DisplayName("Caminhos de decisão principais")
-    class DecisionPaths {
-
-        @Test
-        @DisplayName("ACA-05: média < 3 e frequência < 75 → REMF")
-        void remf() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(2f, 2f, 2f, 70);
-            assertEquals(SituacaoAcademica.REMF, s);
-        }
-
-        @Test
-        @DisplayName("ACA-07: média < 3 e frequência >= 75 → REP")
-        void rep() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(2f, 2f, 2f, 80);
-            assertEquals(SituacaoAcademica.REP, s);
-        }
-
-        @Test
-        @DisplayName("ACA-06: média >= 3 e frequência < 75 → REPF")
-        void repf() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(4f, 4f, 4f, 70);
-            assertEquals(SituacaoAcademica.REPF, s);
-        }
-
-        @Test
-        @DisplayName("ACA-08: média >= 7 e frequência >= 75 → APR")
-        void apr() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(8f, 9f, 7f, 90);
-            assertEquals(SituacaoAcademica.APR, s);
-        }
-
-        @Test
-        @DisplayName("ACA-09: média entre 5 e <7, todas notas >=3, frequência >=75 → APRN")
-        void aprn() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(5f, 6f, 7f, 80);
-            assertEquals(SituacaoAcademica.APRN, s);
-        }
-
-        @Test
-        @DisplayName("ACA-10: média entre 5 e <7, alguma nota <3 → REC")
-        void recDueToLowNote() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(2.9f, 6f, 6f, 80);
-            assertEquals(SituacaoAcademica.REC, s);
-        }
-
-        @Test
-        @DisplayName("ACA-10: média entre 3 e <5, frequência >=75 → REC")
-        void recMediumMedia() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(3.5f, 3.5f, 3.5f, 80);
-            assertEquals(SituacaoAcademica.REC, s);
-        }
-    }
-
-    @Nested
-    @DisplayName("Limites de domínio")
-    class BoundaryValues {
-
-        @Test
-        @DisplayName("Nota mínima 0,0 aceita")
-        void notaZero() {
+        void notaLimiteInferior() {
+            // 0.0 é válido
             SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(0f, 0f, 0f, 80);
-            assertEquals(SituacaoAcademica.REP, s); // média 0 <3, freq >=75
+            assertEquals(SituacaoAcademica.REP, s);
         }
 
         @Test
-        @DisplayName("Nota máxima 10,0 aceita")
-        void notaDez() {
+        void notaLimiteSuperior() {
+            // 10.0 é válido
             SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(10f, 10f, 10f, 80);
             assertEquals(SituacaoAcademica.APR, s);
         }
+    }
 
-        @Test
-        @DisplayName("Frequência mínima 0 aceita")
-        void freqZero() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, 0);
-            assertEquals(SituacaoAcademica.REPF, s);
-        }
+    /* ---------- regras de negócio ---------- */
 
-        @Test
-        @DisplayName("Frequência máxima 100 aceita")
-        void freqCem() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, 100);
-            assertEquals(SituacaoAcademica.APRN, s);
-        }
+    @Test
+    @DisplayName("ACA-03: frequência <75 e média <3 => REMF")
+    void aca03Remf() {
+        // notas 2,94 -> arredondam para 2,9, média 2,9
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(2.94f, 2.94f, 2.94f, 74);
+        assertEquals(SituacaoAcademica.REMF, s);
+    }
 
-        @Test
-        @DisplayName("Frequência exatamente 75 tratada como suficiente")
-        void freqSetentaECinco() {
-            SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(4f, 4f, 4f, 75);
-            assertEquals(SituacaoAcademica.REPF, s);
-        }
+    @Test
+    @DisplayName("ACA-05: frequência >=75 e média <3 => REP")
+    void aca05Rep() {
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(2.94f, 2.94f, 2.94f, 75);
+        assertEquals(SituacaoAcademica.REP, s);
+    }
+
+    @Test
+    @DisplayName("ACA-04: frequência <75 e média >=3 => REPF")
+    void aca04Repf() {
+        // notas 3,0 arredondam para 3,0, média 3,0
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(3f, 3f, 3f, 74);
+        assertEquals(SituacaoAcademica.REPF, s);
+    }
+
+    @Test
+    @DisplayName("ACA-09: frequência >=75 e média entre 3,0 e 4,9 => REC")
+    void aca09RecMediaBaixa() {
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(4f, 4f, 4f, 80);
+        assertEquals(SituacaoAcademica.REC, s);
+    }
+
+    @Test
+    @DisplayName("ACA-06: frequência >=75 e média >=7 => APR")
+    void aca06Apr() {
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(7f, 7f, 7f, 80);
+        assertEquals(SituacaoAcademica.APR, s);
+    }
+
+    @Test
+    @DisplayName("ACA-06: média >=7 mesmo com nota <3")
+    void aca06AprMesmoNotaBaixa() {
+        // notas 2,95 -> 3,0; 9,0; 9,0 => média (3+9+9)/3 = 7,0
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(2.95f, 9f, 9f, 80);
+        assertEquals(SituacaoAcademica.APR, s);
+    }
+
+    @Test
+    @DisplayName("ACA-07: frequência >=75, média 5-6,9 e todas notas >=3 => APRN")
+    void aca07Aprn() {
+        // notas 5,0; 5,0; 5,0 => média 5,0
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, 80);
+        assertEquals(SituacaoAcademica.APRN, s);
+    }
+
+    @Test
+    @DisplayName("ACA-07: fronteira menor nota 3,0 permite APRN")
+    void aca07AprnFronteiraMenorNota() {
+        // notas 3,0; 5,0; 7,0 => média 5,0
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(3f, 5f, 7f, 80);
+        assertEquals(SituacaoAcademica.APRN, s);
+    }
+
+    @Test
+    @DisplayName("ACA-08: frequência >=75, média 5-6,9 e ao menos uma nota <3 => REC")
+    void aca08RecPorNotaBaixa() {
+        // notas 2,94 -> 2,9; 7,0; 7,0 => média (2,9+7+7)/3 = 5,6
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(2.94f, 7f, 7f, 80);
+        assertEquals(SituacaoAcademica.REC, s);
+    }
+
+    @Test
+    @DisplayName("ACA-10: arredondamento HALF_UP nas notas")
+    void aca10ArredondamentoNotas() {
+        // 2,94 -> 2,9 ; 2,95 -> 3,0 ; 3,04 -> 3,0
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(2.94f, 2.95f, 3.04f, 80);
+        // notas arredondadas: 2,9 ; 3,0 ; 3,0 => média (2,9+3,0+3,0)/3 = 2,97 -> 3,0
+        // frequência >=75 e média >=3 mas <5 => REC (regra ACA-09)
+        assertEquals(SituacaoAcademica.REC, s);
+    }
+
+    @Test
+    @DisplayName("ACA-10: arredondamento HALF_UP na média")
+    void aca10ArredondamentoMedia() {
+        // notas 2,94 -> 2,9 ; 2,94 -> 2,9 ; 2,95 -> 3,0
+        // soma = 8,8 ; média exata = 2,933... -> arredondada para 2,9
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(2.94f, 2.94f, 2.95f, 74);
+        assertEquals(SituacaoAcademica.REMF, s); // média <3 e frequência <75
+    }
+
+    /* ---------- testes de limites de frequência ---------- */
+
+    @Test
+    void limiteFrequenciaZero() {
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, 0);
+        assertEquals(SituacaoAcademica.REPF, s);
+    }
+
+    @Test
+    void limiteFrequenciaSetentaQuatro() {
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, 74);
+        assertEquals(SituacaoAcademica.REPF, s);
+    }
+
+    @Test
+    void limiteFrequenciaSetentaCinco() {
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, 75);
+        assertEquals(SituacaoAcademica.APRN, s);
+    }
+
+    @Test
+    void limiteFrequenciaCem() {
+        SituacaoAcademica s = ConsolidacaoParcial.consolidarParcialmente(10f, 10f, 10f, 100);
+        assertEquals(SituacaoAcademica.APR, s);
     }
 }

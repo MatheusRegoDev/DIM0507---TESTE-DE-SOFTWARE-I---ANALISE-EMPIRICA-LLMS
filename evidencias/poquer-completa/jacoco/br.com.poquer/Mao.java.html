@@ -12,7 +12,7 @@ public class Mao {
 <span class="fc" id="L12">    public Mao(List&lt;ValorCarta&gt; valores, List&lt;Naipe&gt; naipes) {</span>
 <span class="fc" id="L13">        this.valores = List.copyOf(valores);</span>
 <span class="fc" id="L14">        this.naipes = List.copyOf(naipes);</span>
-<span class="pc bpc" id="L15" title="1 of 4 branches missed.">        if (this.valores.size() != 5 || this.naipes.size() != 5) {</span>
+<span class="fc bfc" id="L15" title="All 4 branches covered.">        if (this.valores.size() != 5 || this.naipes.size() != 5) {</span>
 <span class="fc" id="L16">            throw new IllegalArgumentException(&quot;Uma mão deve conter cinco valores e cinco naipes&quot;);</span>
         }
 

@@ -3,7 +3,7 @@
 - Perfil: academico-sem-codigo
 - Consulta e tentativas: [metadados](tentativas/001/metadados.json) e [resposta bruta](tentativas/001/resposta.txt)
 - Estado final da geração: `ok` (`motivo_termino: stop`)
-- Ocorrências e decisões do grupo: a suíte foi gerada como `ConsolidacaoParcialTest`, usava `@Nested` e continha um identificador de método inválido em Java (`mediaExataNoLimite5ComTodasNotas>=3`). Foram feitos apenas os ajustes mínimos de compilação e integração, preservando todos os casos e asserções.
+- Ocorrências e decisões do grupo: a suíte foi gerada no pacote `br.com.academico.test` como `ConsolidacaoParcialTest` com duas classes `@Nested`. Nenhum oráculo apresentou erro; foram feitos apenas o ajuste de pacote/classe e a promoção de `@Nested` para o tsDetect.
 
 ## Arquivos do perfil
 
@@ -24,6 +24,5 @@ Nenhum arquivo indisponível.
 
 | Caso ou método | Situação original | Alteração ou exclusão | Motivo e regra da especificação, se aplicável |
 |---|---|---|---|
-| `SuiteSemCodigo` (classe) | Declarada como `ConsolidacaoParcialTest` | Renomeada para `SuiteSemCodigo` | O perfil Maven `academico-sem-codigo` inclui `br/com/academico/SuiteSemCodigo.java`. |
-| `mediaExataNoLimite5ComTodasNotas>=3` | Nome de método continha o operador `>=` (erro de sintaxe Java) | Renomeado para `mediaExataNoLimite5ComTodasNotasMaiorOuIgual3` | Ajuste mínimo de compilação; corpo e asserção preservados. |
-| Estrutura da suíte | Classes `@Nested` | Métodos promovidos ao nível da classe | Ajuste de integração para o parser do tsDetect, que não conta métodos de classes internas. Casos e asserções preservados. |
+| `SuiteSemCodigo` (pacote e classe) | `package br.com.academico.test;` e `class ConsolidacaoParcialTest` | Alterado para `package br.com.academico;` e `class SuiteSemCodigo` | O perfil Maven `academico-sem-codigo` executa `br/com/academico/SuiteSemCodigo.java`. |
+| Estrutura da suíte | Classes `@Nested` (`NullArguments`, `InvalidDomain`) | Métodos promovidos ao nível da classe | Ajuste de integração para o parser do tsDetect, que não conta métodos de classes internas. Casos e asserções preservados. |

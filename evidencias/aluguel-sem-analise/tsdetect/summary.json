@@ -3,12 +3,12 @@
   "commit": "e89ce1a28d56db314d159e8957591aef6002173d",
   "adaptacao": "junit5-magic-zero-v1",
   "arquivos": 1,
-  "metodos": 9,
+  "metodos": 22,
   "metodos_por_classe": {
-    "br.com.aluguelcarros.SuiteSemAnalise": 9
+    "br.com.aluguelcarros.SuiteSemAnalise": 22
   },
   "ocorrencias": {
-    "Assertion Roulette": 6,
+    "Assertion Roulette": 0,
     "Conditional Test Logic": 0,
     "Constructor Initialization": 0,
     "Default Test": 0,
@@ -22,7 +22,7 @@
     "Verbose Test": 0,
     "Sleepy Test": 0,
     "Eager Test": 0,
-    "Lazy Test": 9,
+    "Lazy Test": 22,
     "Duplicate Assert": 0,
     "Unknown Test": 0,
     "IgnoredTest": 0,
@@ -30,5 +30,5 @@
     "Magic Number Test": 1,
     "Dependent Test": 0
   },
-  "total_ocorrencias": 16
+  "total_ocorrencias": 23
 }

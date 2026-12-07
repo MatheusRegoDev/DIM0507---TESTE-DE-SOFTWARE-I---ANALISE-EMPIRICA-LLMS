@@ -1,12 +1,10 @@
 package br.com.aluguelcarros;
 
-import br.com.aluguelcarros.CalculadoraCustoLocacao;
-import br.com.aluguelcarros.CategoriaVeiculo;
-import br.com.aluguelcarros.NivelCliente;
-import br.com.aluguelcarros.TipoSeguro;
 import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -17,294 +15,240 @@ class SuiteSemEspecificacao {
 
     private final CalculadoraCustoLocacao calc = new CalculadoraCustoLocacao();
 
-    private static BigDecimal bd(String s) {
-        return new BigDecimal(s).setScale(2, RoundingMode.HALF_UP);
-    }
-
-
+    /* ---------- Validações de argumentos nulos ---------- */
     @Test
-    void nullCategoriaDeveLancarNPE() {
+    @DisplayName("NullPointerException quando categoria é nula")
+    void nullCategoria() {
         assertThrows(NullPointerException.class,
                 () -> calc.calcularCustoLocacao(null, NivelCliente.COMUM, 1, 0, 0, TipoSeguro.SEM_SEGURO, false));
     }
 
     @Test
-    void nullNivelDeveLancarNPE() {
+    @DisplayName("NullPointerException quando nivelCliente é nulo")
+    void nullNivelCliente() {
         assertThrows(NullPointerException.class,
                 () -> calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, null, 1, 0, 0, TipoSeguro.SEM_SEGURO, false));
     }
 
     @Test
-    void nullSeguroDeveLancarNPE() {
+    @DisplayName("NullPointerException quando tipoSeguro é nulo")
+    void nullTipoSeguro() {
         assertThrows(NullPointerException.class,
                 () -> calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, 0, null, false));
     }
 
-    @Test
-    void numeroDiariasZeroDeveLancarIAE() {
+    /* ---------- Validações numéricas ---------- */
+    @ParameterizedTest
+    @ValueSource(ints = {0, -1, -10})
+    @DisplayName("IllegalArgumentException quando número de diárias <= 0")
+    void numeroDiariasInvalido(int diarias) {
         assertThrows(IllegalArgumentException.class,
-                () -> calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 0, 0, 0, TipoSeguro.SEM_SEGURO, false));
+                () -> calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, diarias, 0, 0, TipoSeguro.SEM_SEGURO, false));
     }
 
-    @Test
-    void quilometragemNegativaDeveLancarIAE() {
+    @ParameterizedTest
+    @ValueSource(ints = {-1, -100})
+    @DisplayName("IllegalArgumentException quando quilometragem negativa")
+    void quilometragemNegativa(int km) {
         assertThrows(IllegalArgumentException.class,
-                () -> calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, -1, 0, TipoSeguro.SEM_SEGURO, false));
+                () -> calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, km, 0, TipoSeguro.SEM_SEGURO, false));
     }
 
-    @Test
-    void horasAtrasoNegativasDeveLancarIAE() {
+    @ParameterizedTest
+    @ValueSource(ints = {-1, -5})
+    @DisplayName("IllegalArgumentException quando horas de atraso negativas")
+    void atrasoNegativo(int horas) {
         assertThrows(IllegalArgumentException.class,
-                () -> calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, -1, TipoSeguro.SEM_SEGURO, false));
+                () -> calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, horas, TipoSeguro.SEM_SEGURO, false));
     }
 
-
+    /* ---------- Desconto por duração ---------- */
     @Test
-    void categoriaEconomicoSemDescontos() {
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("120.00"), total);
-    }
-
-    @Test
-    void categoriaIntermediarioSemDescontos() {
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.INTERMEDIARIO, NivelCliente.COMUM,
-                1, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("180.00"), total);
+    @DisplayName("Desconto 0% para 2 diárias")
+    void descontoDuracao2Diarias() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 2, 0, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("240.00"), total);
     }
 
     @Test
-    void categoriaSuvSemDescontos() {
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.SUV, NivelCliente.COMUM,
-                1, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("280.00"), total);
-    }
-
-
-    @Test
-    void duasDiariasSemDesconto() {
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                2, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("240.00"), total);
+    @DisplayName("Desconto 5% para 3 diárias")
+    void descontoDuracao3Diarias() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.INTERMEDIARIO, NivelCliente.COMUM, 3, 0, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("513.00"), total);
     }
 
     @Test
-    void tresDiariasCom5Porcento() {
-        // 3 * 120 = 360 ; 5% = 18 ; total = 342
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                3, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("342.00"), total);
+    @DisplayName("Desconto 10% para 7 diárias")
+    void descontoDuracao7Diarias() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.SUV, NivelCliente.COMUM, 7, 0, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("1764.00"), total);
     }
 
     @Test
-    void seteDiariasCom10Porcento() {
-        // 7*120=840 ; 10% =84 ; total=756
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                7, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("756.00"), total);
+    @DisplayName("Desconto 15% para 15 diárias")
+    void descontoDuracao15Diarias() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 15, 0, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("1530.00"), total);
+    }
+
+    /* ---------- Desconto de fidelidade ---------- */
+    @Test
+    @DisplayName("Fidelidade PRATA 5% quando >=7 diárias e sem atraso anterior")
+    void fidelidadePrataElegivel() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.PRATA, 7, 0, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("718.20"), total);
     }
 
     @Test
-    void quinzeDiariasCom15Porcento() {
-        // 15*120=1800 ; 15% =270 ; total=1530
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                15, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("1530.00"), total);
-    }
-
-
-    @Test
-    void prataSeteDiariasSemAtrasoAnteriorAplicado() {
-        // Diária bruta 7*120=840 ; desconto duracao 10% =84 => 756
-        // fidelidade 5% sobre 756 = 37.80 => final 718.20
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.PRATA,
-                7, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("718.20"), total);
+    @DisplayName("Fidelidade PRATA não aplicada quando diárias <7")
+    void fidelidadePrataInvalidaDiarias() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.PRATA, 6, 0, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("684.00"), total);
     }
 
     @Test
-    void prataSeisDiariasSemFidelidade() {
-        // 6*120=720 ; desconto 5% =36 => 684 ; sem fidelidade
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.PRATA,
-                6, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("684.00"), total);
+    @DisplayName("Fidelidade PRATA não aplicada quando há atraso anterior")
+    void fidelidadePrataAtrasoAnterior() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.PRATA, 7, 0, 0, TipoSeguro.SEM_SEGURO, true);
+        assertEquals(new BigDecimal("756.00"), total);
     }
 
     @Test
-    void ouroCincoDiariasSemAtrasoAnteriorAplicado() {
-        // 5*120=600 ; desconto 5% =30 => 570
-        // fidelidade 10% => 57 => 513
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.OURO,
-                5, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("513.00"), total);
+    @DisplayName("Fidelidade OURO 10% quando >=5 diárias e sem atraso anterior")
+    void fidelidadeOuroElegivel() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.INTERMEDIARIO, NivelCliente.OURO, 5, 0, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("769.50"), total);
     }
 
     @Test
-    void ouroQuatroDiariasSemFidelidade() {
-        // 4*120=480 ; desconto de duração 5% = 24 => 456 ; sem fidelidade (OURO exige 5 diárias)
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.OURO,
-                4, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("456.00"), total);
+    @DisplayName("Fidelidade OURO não aplicada quando diárias <5")
+    void fidelidadeOuroInvalidaDiarias() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.INTERMEDIARIO, NivelCliente.OURO, 4, 0, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("684.00"), total);
     }
 
     @Test
-    void ouroCincoDiariasComAtrasoAnteriorSemFidelidade() {
-        // mesmo cálculo de ouro cinco, mas sem fidelidade
-        // 5*120=600 ; desconto 5% =30 => 570
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.OURO,
-                5, 0, 0, TipoSeguro.SEM_SEGURO, true);
-        assertEquals(bd("570.00"), total);
+    @DisplayName("Fidelidade OURO não aplicada quando há atraso anterior")
+    void fidelidadeOuroAtrasoAnterior() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.INTERMEDIARIO, NivelCliente.OURO, 5, 0, 0, TipoSeguro.SEM_SEGURO, true);
+        assertEquals(new BigDecimal("855.00"), total);
     }
 
-
+    /* ---------- Tarifa de quilometragem ---------- */
     @Test
-    void dentroDaFranquiaSemCusto() {
-        // 2 diárias => franquia 200 km
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                2, 200, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("240.00"), total);
+    @DisplayName("Sem custo de km dentro da franquia")
+    void kmDentroFranquia() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 3, 300, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("342.00"), total);
     }
 
     @Test
-    void umKmAcimaDaFranquiaTarifa0_80() {
-        // 1 diária => franquia 100 km, kmRodados 101 => excedente 1 *0.80 =0.80
-        // diária 120 + 0.80 =120.80
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 101, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("120.80"), total);
+    @DisplayName("Tarifa 0,80 para 1 km excedente")
+    void kmExcedente80() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 2, 201, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("240.80"), total);
     }
 
     @Test
-    void excedente100Tarifa0_80() {
-        // 1 diária, kmRodados 200 => excedente 100 *0.80 =80
-        // total =120+80=200
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 200, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("200.00"), total);
+    @DisplayName("Tarifa 1,00 para 150 km excedente")
+    void kmExcedente100() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.INTERMEDIARIO, NivelCliente.COMUM, 2, 350, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("510.00"), total);
     }
 
     @Test
-    void excedente101Tarifa1_00() {
-        // excedente 101 *1.00 =101
-        // total =120+101=221
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 201, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("221.00"), total);
+    @DisplayName("Tarifa 1,50 para 400 km excedente")
+    void kmExcedente150() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.SUV, NivelCliente.COMUM, 1, 500, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("880.00"), total);
+    }
+
+    /* ---------- Seguro ---------- */
+    @ParameterizedTest
+    @EnumSource(TipoSeguro.class)
+    @DisplayName("Cálculo correto do custo de seguro")
+    void custoSeguro(TipoSeguro seguro) {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 2, 0, 0, seguro, false);
+        BigDecimal base = new BigDecimal("240.00");
+        BigDecimal seguroValor;
+        switch (seguro) {
+            case SEM_SEGURO:
+                seguroValor = BigDecimal.ZERO;
+                break;
+            case BASICO:
+                seguroValor = new BigDecimal("50.00");
+                break;
+            default:
+                seguroValor = new BigDecimal("90.00");
+                break;
+        }
+        assertEquals(base.add(seguroValor).setScale(2, RoundingMode.HALF_UP), total);
+    }
+
+    /* ---------- Atraso ---------- */
+    @Test
+    @DisplayName("Sem custo de atraso para 0 hora")
+    void atrasoZeroHoras() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, 0, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("120.00"), total);
     }
 
     @Test
-    void excedente300Tarifa1_00() {
-        // excedente 300 *1.00 =300
-        // total =120+300=420
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 400, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("420.00"), total);
+    @DisplayName("Sem custo de atraso para 1 hora")
+    void atrasoUmaHora() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, 1, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("120.00"), total);
     }
 
     @Test
-    void excedente301Tarifa1_50() {
-        // excedente 301 *1.50 =451.5
-        // total =120+451.50=571.50
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 401, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("571.50"), total);
-    }
-
-
-    @Test
-    void semSeguroZero() {
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                2, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("240.00"), total);
+    @DisplayName("Custo atraso 20% da diária por hora para 2 horas")
+    void atrasoDuasHoras() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, 2, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("168.00"), total);
     }
 
     @Test
-    void seguroBasico25PorDiaria() {
-        // 2 diárias 240 + 2*25=50 => 290
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                2, 0, 0, TipoSeguro.BASICO, false);
-        assertEquals(bd("290.00"), total);
+    @DisplayName("Custo atraso 20% da diária por hora para 3 horas")
+    void atrasoTresHoras() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, 3, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("192.00"), total);
     }
 
     @Test
-    void seguroCompleto45PorDiaria() {
-        // 2 diárias 240 + 2*45=90 => 330
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                2, 0, 0, TipoSeguro.COMPLETO, false);
-        assertEquals(bd("330.00"), total);
-    }
-
-
-    @Test
-    void atrasoZeroIsento() {
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 0, 0, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("120.00"), total);
+    @DisplayName("Custo atraso diária completa para 4 horas")
+    void atrasoQuatroHoras() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, 4, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("240.00"), total);
     }
 
     @Test
-    void atrasoUmaHoraIsento() {
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 0, 1, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("120.00"), total);
+    @DisplayName("Custo atraso diária completa para 10 horas")
+    void atrasoDezHoras() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, 10, TipoSeguro.SEM_SEGURO, false);
+        assertEquals(new BigDecimal("240.00"), total);
     }
 
+    /* ---------- Escala e arredondamento ---------- */
     @Test
-    void atrasoDuasHorasCobrada20PorHora() {
-        // 2* (120*0.20)=48 ; total =120+48=168
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 0, 2, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("168.00"), total);
-    }
-
-    @Test
-    void atrasoTresHorasCobrada20PorHora() {
-        // 3* (120*0.20)=72 ; total =192
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 0, 3, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("192.00"), total);
-    }
-
-    @Test
-    void atrasoQuatroHorasCobradaUmaDiaria() {
-        // custo atraso = diaria inteira 120
-        // total =240
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 0, 4, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("240.00"), total);
-    }
-
-    @Test
-    void atrasoSeteHorasCobradaUmaDiaria() {
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM,
-                1, 0, 7, TipoSeguro.SEM_SEGURO, false);
-        assertEquals(bd("240.00"), total);
-    }
-
-
-    @Test
-    void casoComplexo() {
-        // Categoria SUV 280
-        // 8 diárias => bruto 2240
-        // desconto duração 10% => 224
-        // valor após duracao 2016
-        // cliente OURO, 8 diárias, sem atraso anterior => 10% fidelidade sobre 2016 =201.60
-        // valor diarias final 1814.40
-        // franquia 800 km, kmRodados 950 => excedente 150 => tarifa 1.00 => 150
-        // seguro COMPLETO 45*8=360
-        // atraso 3 horas => 20% da diária *3 = 0.20*280*3 =168
-        // total =1814.40+150+360+168 = 2492.40
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.SUV, NivelCliente.OURO,
-                8, 950, 3, TipoSeguro.COMPLETO, false);
-        assertEquals(bd("2492.40"), total);
-    }
-
-    @Test
-    void escalaSempreDuasCasas() {
-        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.INTERMEDIARIO, NivelCliente.COMUM,
-                1, 0, 2, TipoSeguro.BASICO, false);
-        // 180 + atraso 2* (180*0.20)=72 + seguro 25 =277
+    @DisplayName("Resultado tem escala 2 e arredondamento HALF_UP")
+    void escalaEArredondamento() {
+        BigDecimal total = calc.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 101, 0, TipoSeguro.SEM_SEGURO, false);
         assertEquals(2, total.scale());
-        assertEquals(bd("277.00"), total);
+        assertEquals(new BigDecimal("120.80"), total);
+    }
+
+    /* ---------- Combinação complexa (todos os componentes) ---------- */
+    @Test
+    @DisplayName("Cálculo completo com todos os fatores")
+    void calculoCompleto() {
+        BigDecimal total = calc.calcularCustoLocacao(
+                CategoriaVeiculo.SUV,
+                NivelCliente.OURO,
+                8,
+                950,
+                3,
+                TipoSeguro.COMPLETO,
+                false);
+        assertEquals(new BigDecimal("2492.40"), total);
     }
 }

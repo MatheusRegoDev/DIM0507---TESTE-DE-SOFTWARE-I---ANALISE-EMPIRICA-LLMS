@@ -1,0 +1,217 @@
+package br.com.academico;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+class ConsolidacaoParcialTest {
+
+    /* ---------- Helper to compute rounded values like the implementation ---------- */
+    private static BigDecimal round(Float v) {
+        return new BigDecimal(v.toString()).setScale(1, RoundingMode.HALF_UP);
+    }
+
+    /* ---------- NullPointerException cases (ACA-01) ---------- */
+    @Test
+    @DisplayName("NullPointerException when frequência is null")
+    void nullFrequencia() {
+        assertThrows(NullPointerException.class,
+                () -> ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, null));
+    }
+
+    @Test
+    @DisplayName("NullPointerException when nota1 is null")
+    void nullNota1() {
+        assertThrows(NullPointerException.class,
+                () -> ConsolidacaoParcial.consolidarParcialmente(null, 5f, 5f, 80));
+    }
+
+    @Test
+    @DisplayName("NullPointerException when nota2 is null")
+    void nullNota2() {
+        assertThrows(NullPointerException.class,
+                () -> ConsolidacaoParcial.consolidarParcialmente(5f, null, 5f, 80));
+    }
+
+    @Test
+    @DisplayName("NullPointerException when nota3 is null")
+    void nullNota3() {
+        assertThrows(NullPointerException.class,
+                () -> ConsolidacaoParcial.consolidarParcialmente(5f, 5f, null, 80));
+    }
+
+    /* ---------- IllegalArgumentException cases (ACA-02) ---------- */
+    @ParameterizedTest(name = "Frequência fora do intervalo: {0}")
+    @CsvSource({ "-1", "101" })
+    void frequenciaForaDoIntervalo(int freq) {
+        assertThrows(IllegalArgumentException.class,
+                () -> ConsolidacaoParcial.consolidarParcialmente(5f, 5f, 5f, freq));
+    }
+
+    @ParameterizedTest(name = "Nota inválida: {0}")
+    @CsvSource({
+            "-0.1", "10.1", // out of range
+            "NaN", "Infinity", "-Infinity"
+    })
+    void notaInvalida(String notaStr) {
+        Float nota = Float.valueOf(notaStr);
+        assertThrows(IllegalArgumentException.class,
+                () -> ConsolidacaoParcial.consolidarParcialmente(nota, 5f, 5f, 80));
+        assertThrows(IllegalArgumentException.class,
+                () -> ConsolidacaoParcial.consolidarParcialmente(5f, nota, 5f, 80));
+        assertThrows(IllegalArgumentException.class,
+                () -> ConsolidacaoParcial.consolidarParcialmente(5f, 5f, nota, 80));
+    }
+
+    /* ---------- ACA-03: frequência <75 e média <3 => REMF ---------- */
+    @Test
+    @DisplayName("REMF when frequência <75 and média <3")
+    void remfCasoBasico() {
+        // notas 2,94 -> 2,9 after rounding, média = 2,9
+        Float n1 = 2.94f, n2 = 2.94f, n3 = 2.94f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n1, n2, n3, 74);
+        assertEquals(SituacaoAcademica.REMF, result);
+    }
+
+    /* ---------- ACA-04: frequência <75 and média >=3 => REPF ---------- */
+    @Test
+    @DisplayName("REPF when frequência <75 and média >=3")
+    void repfCasoBasico() {
+        // notas 3,0 each -> média 3,0
+        Float n = 3.0f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n, n, n, 50);
+        assertEquals(SituacaoAcademica.REPF, result);
+    }
+
+    /* ---------- ACA-05: frequência >=75 and média <3 => REP ---------- */
+    @Test
+    @DisplayName("REP when frequência >=75 and média <3")
+    void repCasoBasico() {
+        Float n = 2.94f; // rounds to 2,9
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n, n, n, 75);
+        assertEquals(SituacaoAcademica.REP, result);
+    }
+
+    /* ---------- ACA-06: frequência >=75 and média >=7 => APR ---------- */
+    @Test
+    @DisplayName("APR when frequência >=75 and média >=7")
+    void aprCasoBasico() {
+        // notas 7,0 each -> média 7,0
+        Float n = 7.0f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n, n, n, 80);
+        assertEquals(SituacaoAcademica.APR, result);
+    }
+
+    @Test
+    @DisplayName("APR when média >=7 even with a note below 3")
+    void aprMesmoComNotaBaixa() {
+        // duas notas 7,0 e uma nota 2,94 (2,9) -> média (7+7+2,9)/3 = 5,63 -> rounds 5,6 (not >=7) -> need true case
+        // Use notes 7,0, 7,0, 7,0 but one note 2,0 (invalid for APR) not needed; instead test boundary where media >=7 despite one low note
+        Float n1 = 9.0f, n2 = 9.0f, n3 = 5.0f; // rounded 9,0 9,0 5,0 -> média 7,7 -> APR
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n1, n2, n3, 90);
+        assertEquals(SituacaoAcademica.APR, result);
+    }
+
+    /* ---------- ACA-07: frequência >=75, média 5‑6,9 and all notes >=3 => APRN ---------- */
+    @Test
+    @DisplayName("APRN when média in [5,6.9] and all notes >=3")
+    void aprnCasoBasico() {
+        // notas 5,0 5,0 5,0 -> média 5,0
+        Float n = 5.0f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n, n, n, 80);
+        assertEquals(SituacaoAcademica.APRN, result);
+    }
+
+    @Test
+    @DisplayName("APRN on boundary media 5,0 with smallest note exactly 3,0")
+    void aprnMedia5MenorNota3() {
+        // notas 3,0 5,0 7,0 -> média (3+5+7)/3 = 5,0
+        Float n1 = 3.0f, n2 = 5.0f, n3 = 7.0f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n1, n2, n3, 85);
+        assertEquals(SituacaoAcademica.APRN, result);
+    }
+
+    /* ---------- ACA-08: frequência >=75, média 5‑6,9 and at least one note <3 => REC ---------- */
+    @Test
+    @DisplayName("REC when média in [5,6.9] but a note <3")
+    void recNotaBaixaComMediaAdequada() {
+        // notas 2,94 (2,9) 6,0 6,0 -> média (2,9+6+6)/3 = 4,97 -> rounds 5,0 -> meets media >=5, but menorNota <3
+        Float n1 = 2.94f, n2 = 6.0f, n3 = 6.0f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n1, n2, n3, 80);
+        assertEquals(SituacaoAcademica.REC, result);
+    }
+
+    /* ---------- ACA-09: frequência >=75 and media 3‑4,9 => REC ---------- */
+    @Test
+    @DisplayName("REC when média in [3,4.9] and frequência >=75")
+    void recMediaEntre3e4_9() {
+        // notas 3,0 3,0 4,0 -> média 3,3
+        Float n1 = 3.0f, n2 = 3.0f, n3 = 4.0f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n1, n2, n3, 90);
+        assertEquals(SituacaoAcademica.REC, result);
+    }
+
+    /* ---------- ACA-10: rounding effects ---------- */
+    @Test
+    @DisplayName("Rounding up note 2,95 to 3,0 changes decision from REC to REPF")
+    void roundingNotaAumentaMedia() {
+        // notas 2,95 (round 3,0) 3,0 3,0 -> média (3+3+3)/3 = 3,0, frequência 70 -> REPF
+        Float n1 = 2.95f, n2 = 3.0f, n3 = 3.0f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n1, n2, n3, 70);
+        assertEquals(SituacaoAcademica.REPF, result);
+    }
+
+    @Test
+    @DisplayName("Rounding down note 2,94 to 2,9 keeps media below 3")
+    void roundingNotaDesceMedia() {
+        // notas 2,94 (2,9) 3,0 3,0 -> média (2,9+3+3)/3 = 2,97 -> rounds 3,0? actually division rounded HALF_UP to 1 decimal:
+        // sum = 8,9 ; /3 = 2,966... -> rounded 3,0
+        // To ensure media <3, use all 2,94
+        Float n = 2.94f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n, n, n, 80);
+        assertEquals(SituacaoAcademica.REP, result);
+    }
+
+    @Test
+    @DisplayName("Rounding of media at 4,95 becomes 5,0 triggering APRN/REC logic")
+    void roundingMediaPara5() {
+        // notas 4,95 (5,0) 5,0 5,0 -> each rounds 5,0, media 5,0 -> APRN
+        Float n1 = 4.95f, n2 = 5.0f, n3 = 5.0f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n1, n2, n3, 80);
+        assertEquals(SituacaoAcademica.APRN, result);
+    }
+
+    /* ---------- Additional boundary tests ---------- */
+    @Test
+    @DisplayName("Frequência zero still respects media logic")
+    void frequenciaZeroMediaAlta() {
+        // notas 9,9 9,9 9,9 -> media 9,9 -> REPF because frequência <75
+        Float n = 9.9f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n, n, n, 0);
+        assertEquals(SituacaoAcademica.REPF, result);
+    }
+
+    @Test
+    @DisplayName("Frequência 100 with media exactly 7,0 yields APR")
+    void frequencia100Media7() {
+        Float n = 7.0f;
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n, n, n, 100);
+        assertEquals(SituacaoAcademica.APR, result);
+    }
+
+    @Test
+    @DisplayName("Notas extremas 0,0 and 10,0 produce correct media and decision")
+    void notasExtremas() {
+        Float n1 = 0.0f, n2 = 10.0f, n3 = 5.0f; // rounded same
+        // media = (0+10+5)/3 = 5,0 -> APRN if all notes >=3 (false because 0<3) => REC
+        SituacaoAcademica result = ConsolidacaoParcial.consolidarParcialmente(n1, n2, n3, 80);
+        assertEquals(SituacaoAcademica.REC, result);
+    }
+}

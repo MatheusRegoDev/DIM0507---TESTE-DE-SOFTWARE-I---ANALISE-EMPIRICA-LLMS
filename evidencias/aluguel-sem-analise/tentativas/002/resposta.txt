@@ -1,0 +1,345 @@
+package br.com.aluguelcarros;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+import java.math.BigDecimal;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class CalculadoraCustoLocacaoTest {
+
+    private final CalculadoraCustoLocacao calculadora = new CalculadoraCustoLocacao();
+
+    @Nested
+    @DisplayName("Validação de argumentos")
+    class ArgumentValidation {
+
+        @Test
+        void deveLancarNullPointerExceptionQuandoCategoriaNula() {
+            Executable exec = () -> calculadora.calcularCustoLocacao(null, NivelCliente.COMUM, 1, 0, 0, TipoSeguro.SEM_SEGURO, false);
+            assertThrows(NullPointerException.class, exec);
+        }
+
+        @Test
+        void deveLancarNullPointerExceptionQuandoNivelNulo() {
+            Executable exec = () -> calculadora.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, null, 1, 0, 0, TipoSeguro.SEM_SEGURO, false);
+            assertThrows(NullPointerException.class, exec);
+        }
+
+        @Test
+        void deveLancarNullPointerExceptionQuandoSeguroNulo() {
+            Executable exec = () -> calculadora.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, 0, null, false);
+            assertThrows(NullPointerException.class, exec);
+        }
+
+        @Test
+        void deveLancarIllegalArgumentExceptionQuandoNumeroDiariasZero() {
+            Executable exec = () -> calculadora.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 0, 0, 0, TipoSeguro.SEM_SEGURO, false);
+            assertThrows(IllegalArgumentException.class, exec);
+        }
+
+        @Test
+        void deveLancarIllegalArgumentExceptionQuandoQuilometrosNegativo() {
+            Executable exec = () -> calculadora.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, -10, 0, TipoSeguro.SEM_SEGURO, false);
+            assertThrows(IllegalArgumentException.class, exec);
+        }
+
+        @Test
+        void deveLancarIllegalArgumentExceptionQuandoHorasAtrasoNegativas() {
+            Executable exec = () -> calculadora.calcularCustoLocacao(CategoriaVeiculo.ECONOMICO, NivelCliente.COMUM, 1, 0, -5, TipoSeguro.SEM_SEGURO, false);
+            assertThrows(IllegalArgumentException.class, exec);
+        }
+    }
+
+    @Nested
+    @DisplayName("Cálculo de diárias e descontos")
+    class DiariasDescontos {
+
+        @ParameterizedTest(name = "[{index}] {0} diárias, categoria {1}, desconto duração {2}")
+        @CsvSource({
+                // sem desconto por duração
+                "1, ECONOMICO, 120.00",
+                "2, INTERMEDIARIO, 360.00",
+                // 5% desconto por duração (3‑6 diárias)
+                "3, ECONOMICO, 342.00",
+                "6, SUV, 1512.00",
+                // 10% desconto por duração (7‑14 diárias)
+                "7, INTERMEDIARIO, 1134.00",
+                "14, ECONOMICO, 1512.00",
+                // 15% desconto por duração (15+ diárias)
+                "15, SUV, 3570.00",
+                "20, ECONOMICO, 2040.00"
+        })
+        void calculaValorDiariasComDescontoDuracao(int diarias, CategoriaVeiculo categoria, String esperado) {
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    categoria,
+                    NivelCliente.COMUM,
+                    diarias,
+                    0,
+                    0,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            // sem quilometragem, seguro ou atraso, o total corresponde ao valor das diárias com descontos
+            assertEquals(new BigDecimal(esperado).setScale(2), total);
+        }
+
+        @Test
+        void aplicaDescontoFidelidadePrataQuandoElegivel() {
+            // 8 diárias, categoria ECONOMICO, nível PRATA, sem atraso anterior
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.ECONOMICO,
+                    NivelCliente.PRATA,
+                    8,
+                    0,
+                    0,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            // cálculo manual:
+            // valor bruto = 120 * 8 = 960
+            // desconto duração (7‑14) 10% => 96 => 864
+            // desconto fidelidade 5% => 43.20 => 820.80
+            assertEquals(new BigDecimal("820.80"), total);
+        }
+
+        @Test
+        void naoAplicaDescontoFidelidadeQuandoClienteTemAtrasoAnterior() {
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.INTERMEDIARIO,
+                    NivelCliente.PRATA,
+                    8,
+                    0,
+                    0,
+                    TipoSeguro.SEM_SEGURO,
+                    true);
+            // valor bruto 180*8=1440, desconto 10% =144 => 1296, sem fidelidade
+            assertEquals(new BigDecimal("1296.00"), total);
+        }
+
+        @Test
+        void aplicaDescontoFidelidadeOuroAPartirDe5Diarias() {
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.SUV,
+                    NivelCliente.OURO,
+                    5,
+                    0,
+                    0,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            // bruto 280*5=1400, desconto duração (3‑6) 5% =>70 =>1330, fidelidade 10% =>133 =>1197
+            assertEquals(new BigDecimal("1197.00"), total);
+        }
+    }
+
+    @Nested
+    @DisplayName("Cálculo de quilometragem excedente")
+    class Quilometragem {
+
+        @Test
+        void semExcedenteQuandoDentroDaFranquia() {
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.ECONOMICO,
+                    NivelCliente.COMUM,
+                    3,
+                    250, // franquia = 100*3 = 300, portanto dentro
+                    0,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            // diárias 3*120=360, sem desconto por duração (3 diárias => 5% desconto)
+            // desconto duração 5% =>18 =>342
+            assertEquals(new BigDecimal("342.00"), total);
+        }
+
+        @Test
+        void tarifaAte100KmExcedente() {
+            // 2 diárias, franquia 200 km, rodou 250 km => excedente 50 km (tarifa 0.80)
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.INTERMEDIARIO,
+                    NivelCliente.COMUM,
+                    2,
+                    250,
+                    0,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            // diárias bruto 180*2=360, sem desconto (2 diárias)
+            // custo km = 50*0.80 = 40
+            assertEquals(new BigDecimal("400.00"), total);
+        }
+
+        @Test
+        void tarifa101A300KmExcedente() {
+            // 1 diária, franquia 100 km, rodou 250 km => excedente 150 km (tarifa 1.00)
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.SUV,
+                    NivelCliente.COMUM,
+                    1,
+                    250,
+                    0,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            // diárias 280, custo km =150*1.00=150
+            assertEquals(new BigDecimal("430.00"), total);
+        }
+
+        @Test
+        void tarifaAcimaDe300KmExcedente() {
+            // 3 diárias, franquia 300 km, rodou 800 km => excedente 500 km (tarifa 1.50)
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.ECONOMICO,
+                    NivelCliente.COMUM,
+                    3,
+                    800,
+                    0,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            // diárias com desconto 5%: bruto 360, desconto 18 =>342
+            // km custo =500*1.50=750
+            assertEquals(new BigDecimal("1092.00"), total);
+        }
+    }
+
+    @Nested
+    @DisplayName("Cálculo de seguro")
+    class Seguro {
+
+        @Test
+        void semSeguroNaoAdicionaValor() {
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.INTERMEDIARIO,
+                    NivelCliente.COMUM,
+                    1,
+                    0,
+                    0,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            assertEquals(new BigDecimal("180.00"), total);
+        }
+
+        @Test
+        void seguroBasicoAdicionaValorPorDiaria() {
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.ECONOMICO,
+                    NivelCliente.COMUM,
+                    2,
+                    0,
+                    0,
+                    TipoSeguro.BASICO,
+                    false);
+            // diárias 2*120=240, seguro 2*25=50
+            assertEquals(new BigDecimal("290.00"), total);
+        }
+
+        @Test
+        void seguroCompletoAdicionaValorPorDiaria() {
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.SUV,
+                    NivelCliente.COMUM,
+                    4,
+                    0,
+                    0,
+                    TipoSeguro.COMPLETO,
+                    false);
+            // diárias 4*280=1120, sem desconto (4 diárias => 5% desconto)
+            // desconto 56 =>1064, seguro 4*45=180
+            assertEquals(new BigDecimal("1244.00"), total);
+        }
+    }
+
+    @Nested
+    @DisplayName("Cálculo de atraso")
+    class Atraso {
+
+        @Test
+        void atrasoAteUmaHoraIsento() {
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.ECONOMICO,
+                    NivelCliente.COMUM,
+                    1,
+                    0,
+                    1,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            assertEquals(new BigDecimal("120.00"), total);
+        }
+
+        @Test
+        void atrasoEntre2E3HorasCobra20PorHoraDaDiaria() {
+            // 2 horas de atraso
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.INTERMEDIARIO,
+                    NivelCliente.COMUM,
+                    1,
+                    0,
+                    2,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            // diária 180 + 2 * (180*0.20)=180+72=252
+            assertEquals(new BigDecimal("252.00"), total);
+        }
+
+        @Test
+        void atrasoAcimaDe3HorasCobraUmaDiariaInteira() {
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.SUV,
+                    NivelCliente.COMUM,
+                    1,
+                    0,
+                    5,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            // diária 280 + 280 (penalidade) = 560
+            assertEquals(new BigDecimal("560.00"), total);
+        }
+
+        @Test
+        void combinacaoAtrasoComDescontoFidelidade() {
+            // 5 diárias, nível OURO, sem atraso anterior, 4h atraso
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.ECONOMICO,
+                    NivelCliente.OURO,
+                    5,
+                    0,
+                    4,
+                    TipoSeguro.SEM_SEGURO,
+                    false);
+            // cálculo:
+            // bruto 120*5=600
+            // desconto duração 5% =>30 =>570
+            // fidelidade 10% =>57 =>513
+            // atraso >=4h => +120
+            // total 633
+            assertEquals(new BigDecimal("633.00"), total);
+        }
+    }
+
+    @Nested
+    @DisplayName("Casos integrados")
+    class Integrado {
+
+        @Test
+        void exemploComplexo() {
+            // 10 diárias, categoria SUV, nível PRATA, 1500 km rodados, 3h atraso, seguro COMPLETO, sem atraso anterior
+            BigDecimal total = calculadora.calcularCustoLocacao(
+                    CategoriaVeiculo.SUV,
+                    NivelCliente.PRATA,
+                    10,
+                    1500,
+                    3,
+                    TipoSeguro.COMPLETO,
+                    false);
+            // passo a passo:
+            // valor bruto diárias = 280*10 = 2800
+            // desconto duração (7‑14) 10% => 280 => 2520
+            // fidelidade PRATA (>=7) 5% => 126 => 2394
+            // franquia km = 100*10 = 1000, excedente = 500 km -> tarifa 1.50 => 750
+            // seguro = 45*10 = 450
+            // atraso 3h -> 20% da diária por hora = 280*0.20*3 = 168
+            // total = 2394 + 750 + 450 + 168 = 3762
+            assertEquals(new BigDecimal("3762.00"), total);
+        }
+    }
+}

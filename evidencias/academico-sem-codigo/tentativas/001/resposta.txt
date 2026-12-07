@@ -1,0 +1,264 @@
+package br.com.academico.test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+
+import br.com.academico.ConsolidacaoParcial;
+import br.com.academico.SituacaoAcademica;
+
+class ConsolidacaoParcialTest {
+
+    /* ---------- Helpers ---------- */
+
+    private Float roundHalfUp(Float value) {
+        return new BigDecimal(value).setScale(1, RoundingMode.HALF_UP).floatValue();
+    }
+
+    private SituacaoAcademica consolidar(Float n1, Float n2, Float n3, Integer freq) {
+        return ConsolidacaoParcial.consolidarParcialmente(n1, n2, n3, freq);
+    }
+
+    /* ---------- Null argument tests (ACA-01) ---------- */
+
+    @Nested
+    @DisplayName("Validação de argumentos nulos")
+    class NullArguments {
+
+        @Test
+        void nota1NulaDeveLancarNPE() {
+            assertThrows(NullPointerException.class,
+                    () -> consolidar(null, 5f, 5f, 80));
+        }
+
+        @Test
+        void nota2NulaDeveLancarNPE() {
+            assertThrows(NullPointerException.class,
+                    () -> consolidar(5f, null, 5f, 80));
+        }
+
+        @Test
+        void nota3NulaDeveLancarNPE() {
+            assertThrows(NullPointerException.class,
+                    () -> consolidar(5f, 5f, null, 80));
+        }
+
+        @Test
+        void frequenciaNulaDeveLancarNPE() {
+            assertThrows(NullPointerException.class,
+                    () -> consolidar(5f, 5f, 5f, null));
+        }
+    }
+
+    /* ---------- Invalid domain tests (ACA-02) ---------- */
+
+    @Nested
+    @DisplayName("Validação de argumentos fora do domínio")
+    class InvalidDomain {
+
+        @Test
+        void notaMenorQueZeroDeveLancarIAE() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> consolidar(-0.1f, 5f, 5f, 80));
+        }
+
+        @Test
+        void notaMaiorQueDezDeveLancarIAE() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> consolidar(10.1f, 5f, 5f, 80));
+        }
+
+        @Test
+        void notaNaNDeveLancarIAE() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> consolidar(Float.NaN, 5f, 5f, 80));
+        }
+
+        @Test
+        void notaPosInfinityDeveLancarIAE() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> consolidar(Float.POSITIVE_INFINITY, 5f, 5f, 80));
+        }
+
+        @Test
+        void notaNegInfinityDeveLancarIAE() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> consolidar(Float.NEGATIVE_INFINITY, 5f, 5f, 80));
+        }
+
+        @Test
+        void frequenciaNegativaDeveLancarIAE() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> consolidar(5f, 5f, 5f, -1));
+        }
+
+        @Test
+        void frequenciaMaiorQueCemDeveLancarIAE() {
+            assertThrows(IllegalArgumentException.class,
+                    () -> consolidar(5f, 5f, 5f, 101));
+        }
+    }
+
+    /* ---------- ACA-03: REPF (freq <75, media >=3) ---------- */
+
+    @Test
+    @DisplayName("Frequência insuficiente e média >= 3 deve retornar REPF")
+    void deveRetornarREPF() {
+        // notas 3,0 3,0 3,0 → média 3,0
+        SituacaoAcademica situacao = consolidar(3f, 3f, 3f, 74);
+        assertEquals(SituacaoAcademica.REPF, situacao);
+    }
+
+    /* ---------- ACA-03: REMF (freq <75, media <3) ---------- */
+
+    @Test
+    @DisplayName("Frequência insuficiente e média < 3 deve retornar REMF")
+    void deveRetornarREMF() {
+        // notas 2,9 2,9 2,9 → média 2,9
+        SituacaoAcademica situacao = consolidar(2.9f, 2.9f, 2.9f, 50);
+        assertEquals(SituacaoAcademica.REMF, situacao);
+    }
+
+    /* ---------- ACA-05: REP (freq >=75, media <3) ---------- */
+
+    @Test
+    @DisplayName("Frequência suficiente e média < 3 deve retornar REP")
+    void deveRetornarREP() {
+        SituacaoAcademica situacao = consolidar(2.9f, 2.9f, 2.9f, 75);
+        assertEquals(SituacaoAcademica.REP, situacao);
+    }
+
+    /* ---------- ACA-06: APR (media >=7) ---------- */
+
+    @Test
+    @DisplayName("Média >= 7 e frequência suficiente deve retornar APR")
+    void deveRetornarAPR_Media7() {
+        // notas 7,0 7,0 7,0 → média 7,0
+        SituacaoAcademica situacao = consolidar(7f, 7f, 7f, 80);
+        assertEquals(SituacaoAcademica.APR, situacao);
+    }
+
+    @Test
+    @DisplayName("Média >= 7 com nota individual <3 ainda APR")
+    void deveRetornarAPR_NotaBaixaMasMediaAlta() {
+        // notas 2,9 9,0 9,0 → notas arredondadas 2,9 9,0 9,0 → média (2,9+9+9)/3 = 6,97 → arredonda 7,0
+        SituacaoAcademica situacao = consolidar(2.94f, 9f, 9f, 90);
+        assertEquals(SituacaoAcademica.APR, situacao);
+    }
+
+    /* ---------- ACA-07: APRN (media 5‑6,9 e todas notas >=3) ---------- */
+
+    @Test
+    @DisplayName("Média entre 5 e 6,9 e todas notas >=3 deve retornar APRN")
+    void deveRetornarAPRN_TodasNotasAcimaDe3() {
+        // notas 5,0 5,0 5,0 → média 5,0
+        SituacaoAcademica situacao = consolidar(5f, 5f, 5f, 80);
+        assertEquals(SituacaoAcademica.APRN, situacao);
+    }
+
+    @Test
+    @DisplayName("Média 6,9 com menor nota exatamente 3,0 deve retornar APRN")
+    void deveRetornarAPRN_Media69MenorNota3() {
+        // notas 3,0 7,0 7,0 → média (3+7+7)/3 = 5,67 → arredonda 5,7 (>=5)
+        SituacaoAcademica situacao = consolidar(3f, 7f, 7f, 85);
+        assertEquals(SituacaoAcademica.APRN, situacao);
+    }
+
+    /* ---------- ACA-08: REC (media 5‑6,9 e alguma nota <3) ---------- */
+
+    @Test
+    @DisplayName("Média entre 5 e 6,9 e ao menos uma nota <3 deve retornar REC")
+    void deveRetornarREC_NotaMenorQue3() {
+        // notas 2,9 8,0 8,0 → notas arredondadas 2,9 8,0 8,0 → média (2,9+8+8)/3 = 6,3 → arredonda 6,3
+        SituacaoAcademica situacao = consolidar(2.94f, 8f, 8f, 90);
+        assertEquals(SituacaoAcademica.REC, situacao);
+    }
+
+    /* ---------- ACA-09: REC (media 3‑4,9) ---------- */
+
+    @Test
+    @DisplayName("Frequência suficiente e média entre 3 e 4,9 deve retornar REC")
+    void deveRetornarREC_MediaEntre3e4_9() {
+        // notas 3,0 3,0 4,0 → média 3,3
+        SituacaoAcademica situacao = consolidar(3f, 3f, 4f, 80);
+        assertEquals(SituacaoAcademica.REC, situacao);
+    }
+
+    /* ---------- ACA-10: Teste de arredondamento HALF_UP ---------- */
+
+    @Test
+    @DisplayName("Arredondamento de notas e média usando HALF_UP")
+    void deveArredondarCorretamente() {
+        // nota1 = 2,94 → 2,9 ; nota2 = 2,95 → 3,0 ; nota3 = 4,95 → 5,0
+        // média = (2,9+3,0+5,0)/3 = 3,633... → 3,6 (>=3 e <5) → REC (freq >=75)
+        SituacaoAcademica situacao = consolidar(2.94f, 2.95f, 4.95f, 80);
+        assertEquals(SituacaoAcademica.REC, situacao);
+    }
+
+    /* ---------- Limites de frequência ---------- */
+
+    @Test
+    @DisplayName("Frequência exatamente 74 com média <3 → REMF")
+    void limiteFrequencia74_REMF() {
+        SituacaoAcademica situacao = consolidar(2f, 2f, 2f, 74);
+        assertEquals(SituacaoAcademica.REMF, situacao);
+    }
+
+    @Test
+    @DisplayName("Frequência exatamente 75 com média <3 → REP")
+    void limiteFrequencia75_REP() {
+        SituacaoAcademica situacao = consolidar(2f, 2f, 2f, 75);
+        assertEquals(SituacaoAcademica.REP, situacao);
+    }
+
+    @Test
+    @DisplayName("Frequência exatamente 0 e média alta → REPF")
+    void frequenciaZero_REPF() {
+        SituacaoAcademica situacao = consolidar(9f, 9f, 9f, 0);
+        assertEquals(SituacaoAcademica.REPF, situacao);
+    }
+
+    @Test
+    @DisplayName("Frequência exatamente 100 e média alta → APR")
+    void frequenciaCem_APR() {
+        SituacaoAcademica situacao = consolidar(8f, 8f, 8f, 100);
+        assertEquals(SituacaoAcademica.APR, situacao);
+    }
+
+    /* ---------- Limites de notas ---------- */
+
+    @Test
+    @DisplayName("Nota mínima 0,0 e frequência suficiente → REP (media <3)")
+    void notaZero_REP() {
+        SituacaoAcademica situacao = consolidar(0f, 0f, 0f, 80);
+        assertEquals(SituacaoAcademica.REP, situacao);
+    }
+
+    @Test
+    @DisplayName("Nota máxima 10,0 e frequência suficiente → APR")
+    void notaDez_APR() {
+        SituacaoAcademica situacao = consolidar(10f, 10f, 10f, 80);
+        assertEquals(SituacaoAcademica.APR, situacao);
+    }
+
+    /* ---------- Cobertura de caminhos curtos-circuito ---------- */
+
+    @Test
+    @DisplayName("Caminho curto-circuito: frequência fora do intervalo negativo")
+    void caminhoCurtoCircuitoFrequenciaNegativa() {
+        assertThrows(IllegalArgumentException.class,
+                () -> consolidar(5f, 5f, 5f, -5));
+    }
+
+    @Test
+    @DisplayName("Caminho curto-circuito: nota fora do intervalo >10")
+    void caminhoCurtoCircuitoNotaMaiorQueDez() {
+        assertThrows(IllegalArgumentException.class,
+                () -> consolidar(11f, 5f, 5f, 80));
+    }
+}

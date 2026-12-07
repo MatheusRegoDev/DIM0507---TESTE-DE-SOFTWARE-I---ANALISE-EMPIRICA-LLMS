@@ -80,11 +80,11 @@ import java.math.RoundingMode;
 
         // Cada condição representa um requisito independente para o benefício.
         BigDecimal taxaDescontoFidelidade;
-<span class="fc bfc" id="L83" title="All 6 branches covered.">        if (nivelCliente == NivelCliente.PRATA &amp;&amp; numeroDiarias &gt;= 7 &amp;&amp; !possuiAtrasoAnterior)</span>
+<span class="pc bpc" id="L83" title="1 of 6 branches missed.">        if (nivelCliente == NivelCliente.PRATA &amp;&amp; numeroDiarias &gt;= 7 &amp;&amp; !possuiAtrasoAnterior)</span>
         {
 <span class="fc" id="L85">            taxaDescontoFidelidade = new BigDecimal(&quot;0.05&quot;);</span>
         }
-<span class="pc bpc" id="L87" title="1 of 6 branches missed.">        else if (nivelCliente == NivelCliente.OURO &amp;&amp; numeroDiarias &gt;= 5 &amp;&amp; !possuiAtrasoAnterior)</span>
+<span class="fc bfc" id="L87" title="All 6 branches covered.">        else if (nivelCliente == NivelCliente.OURO &amp;&amp; numeroDiarias &gt;= 5 &amp;&amp; !possuiAtrasoAnterior)</span>
         {
 <span class="fc" id="L89">            taxaDescontoFidelidade = new BigDecimal(&quot;0.10&quot;);</span>
         }

@@ -9,11 +9,11 @@
   },
   "ocorrencias": {
     "Assertion Roulette": 0,
-    "Conditional Test Logic": 1,
+    "Conditional Test Logic": 0,
     "Constructor Initialization": 0,
     "Default Test": 0,
     "EmptyTest": 0,
-    "Exception Catching Throwing": 1,
+    "Exception Catching Throwing": 0,
     "General Fixture": 0,
     "Mystery Guest": 0,
     "Print Statement": 0,
@@ -30,5 +30,5 @@
     "Magic Number Test": 1,
     "Dependent Test": 0
   },
-  "total_ocorrencias": 31
+  "total_ocorrencias": 29
 }

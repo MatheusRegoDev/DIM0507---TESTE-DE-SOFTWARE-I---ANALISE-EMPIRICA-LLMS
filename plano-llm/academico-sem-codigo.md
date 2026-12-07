@@ -48,74 +48,49 @@ Para entradas com um único argumento inválido, nulos provocam `NullPointerExce
 
 | Parâmetro ou regra | Classe de equivalência | Domínio ou condição |
 |---|---|---|
-| Nota 1, nota 2 ou nota 3 | Nota válida | 0 a 10 |
-| Nota 1, nota 2 ou nota 3 | Nota fora do domínio | Nota < 0 ou Nota > 10 |
-| Nota 1, nota 2 ou nota 3 | Nota nula | Null |
-| Frequência | Frequência válida insuficiente | 0 a 74% |
-| Frequência | Frequência válida suficiente | 75% a 100% |
-| Frequência | Frequência fora do domínio | Frequência < 0 ou Frequência > 100% |
-| Frequência | Frequência nula | null |
-| Média | Média < 3 | REMF ou REP|
-| Média | Média >= 3 a < 5| REPF ou REC |
-| Média | Média >= 5 a < 7 e Notas 1, 2 e 3 >= 3| APRN |
-| Média | Média >= 5 a < 7 e Nota 1 ou 2 ou 3 < 3| REC |
-| Média | Média >= 7 | APR |
-| Frequência e Média | Média baixa com frequência insuficiente | REMF: Média < 3 e Frequênca < 75% |
-| Frequência e Média | Média suficiente com frequência insuficiente | REPF: Média >= 3 e Frequênca < 75% |
-| Frequência e Média | Média baixa com frequência suficiente | REP: Média < 3 e Frequênca >= 75% |
-| Frequência e Média | Média suficiente e frequência suficiente | APRN: Média > 3 e Frequênca >= 75% |
+| `nota1`, `nota2`, `nota3` | Inválidas — nula / não finita / fora da faixa | `null` (`NullPointerException`); `NaN`, `±Infinity`, `< 0` ou `> 10` (`IllegalArgumentException`) |
+| `nota1`, `nota2`, `nota3` | Válidas — abaixo ou `>= 3,0` após `HALF_UP` | `[0,0; 2,9]` (impede `APRN`) vs `[3,0; 10,0]` (satisfaz mínimo de `APRN`) |
+| `frequencia` | Inválidas — nula / fora da faixa | `null` (`NullPointerException`); `< 0` ou `> 100` (`IllegalArgumentException`) |
+| `frequencia` | Válidas — insuficiente / suficiente | `[0, 74]` (falta) vs `[75, 100]` (frequência suficiente) |
+| Média arredondada (`HALF_UP`) | Válidas — 4 faixas | `< 3,0`; `[3,0; 4,9]`; `[5,0; 6,9]`; `[7,0; 10,0]` |
+| Arredondamento `HALF_UP` | Prévio por nota e na média | Cada nota é arredondada para 1 casa com `HALF_UP` antes da média, também arredondada para 1 casa com `HALF_UP` |
 
 #### Valores-limite
 
 
 | Parâmetro ou regra | Valor-limite | Classes separadas e inclusão do limite |
 |---|---|---|
-| Nota no limite inferior do domínio | 0,0 | Nota < 0,0 é inválida e Nota = 0 a 10 é válida  |
-| Nota no limite supeior do domínio | 10,0 | Nota de 0 a 10 é válida e Nota > 10 é inválida  |
-| Frequência no limite inferior do domínio | 0% | Frequência < 0% é inválida e Frequência de 0% a 100% é válida  |
-| Frequência no limite superior do domínio | 100% | Frequência > 100% é inválida e Frequência de 0% a 100% é válida  |
-| Frequência na situação acadêmica | 75% | Frequência de 0% a 74% é insuficiente e Frequência de 75% a 100% é suficiente  |
-|  | 3,0 |   |
-|  | 5,0 |   |
-|  | 7,0 |   |
+| Notas (domínio) | `< 0` / `0,0` e `10,0` / `> 10` | `< 0` e `> 10` inválidos; `0,0` e `10,0` incluídos no domínio válido |
+| Frequência (domínio e limiar) | `-1` / `0`; `74` / `75`; `100` / `101` | `-1` e `101` inválidos; `0`–`74` insuficiente; `75`–`100` suficiente |
+| Média arredondada | `2,9` / `3,0`; `4,9` / `5,0`; `6,9` / `7,0` | `2,9` em `< 3`; `3,0`–`4,9` em `[3, 5)`; `5,0`–`6,9` em `[5, 7)`; `7,0` em `>= 7` |
+| Menor nota arredondada (`APRN`) | `2,9` / `3,0` | `2,9` impede `APRN` (`REC`); `3,0` permite `APRN` |
+| Arredondamento `HALF_UP` | 2ª casa decimal 4 / 5 | Dígito `4` arredonda para baixo (`2,94 -> 2,9`); `5` arredonda para cima (`2,95 -> 3,0`, `4,95 -> 5,0`, `6,95 -> 7,0`) |
 
 #### Tabela de decisão
 
 
- Regra | Combinação de condições | Ação prevista na especificação |
+| Regra | Combinação de condições | Ação prevista na especificação |
 |---|---|---|
-| ACA-01 | Frequência nula | Rejeitar com `NullPointerException` |
-| ACA-02 | Alguma nota é nula | Rejeitar com `NullPointerException` |
-| ACA-03 | Frequência menor que 0 ou maior que 100 | Rejeitar com `IllegalArgumentException` |
-| ACA-04 | Alguma nota é não finita ou está fora de `[0,10]` | Rejeitar com `IllegalArgumentException` |
-| ACA-05 | Frequência abaixo de 75% e média arredondada menor que 3 | Retornar `REMF` |
-| ACA-06 | Frequência abaixo de 75% e média arredondada maior ou igual a 3 | Retornar `REPF` |
-| ACA-07 | Frequência de pelo menos 75% e média arredondada menor que 3 | Retornar `REP` |
-| ACA-08 | Frequência de pelo menos 75% e média arredondada maior ou igual a 7 | Retornar `APR` |
-| ACA-09 | Frequência de pelo menos 75%, média arredondada entre 5 inclusive e 7 exclusive, e todas as notas arredondadas de pelo menos 3 | Retornar `APRN` |
-| ACA-10 | Frequência de pelo menos 75%, média arredondada maior ou igual a 3, mas média menor que 5 ou alguma nota arredondada menor que 3, após excluir média >=7 | Retornar `REC` |
-| ACA-11 | Nota ou média precisa ser arredondada antes da decisão | Arredondar cada nota para uma casa com `HALF_UP`, calcular a média dessas notas e arredondar a média para uma casa com `HALF_UP` |
-| ACA-12 | Frequência exatamente 75% e média em qualquer faixa válida | Tratar como frequência suficiente, nunca como frequência abaixo de 75% |
-| ACA-13 | Média exatamente 3,0 | Não classificar como média menor que 3; aplicar `REPF`, `REC` ou outra regra conforme frequência e demais condições |
-| ACA-14 | Média exatamente 5,0 e todas as notas pelo menos 3 | Permitir `APRN` quando a frequência for pelo menos 75% |
-| ACA-15 | Média exatamente 7,0 e frequência pelo menos 75% | Retornar `APR`, antes da verificação de `APRN` |
+| ACA-01 | Único argumento inválido sendo `null` (`frequencia`, `nota1`, `nota2` ou `nota3`) | Rejeitar com `NullPointerException` |
+| ACA-02 | Único argumento inválido fora da faixa ou nota não finita | Rejeitar com `IllegalArgumentException` |
+| ACA-03 | Entradas válidas; frequência `< 75`; média arredondada `< 3,0` | Retornar `REMF` |
+| ACA-04 | Entradas válidas; frequência `< 75`; média arredondada `>= 3,0` (inclusive `>= 7,0`) | Retornar `REPF` |
+| ACA-05 | Entradas válidas; frequência `>= 75`; média arredondada `< 3,0` | Retornar `REP` |
+| ACA-06 | Entradas válidas; frequência `>= 75`; média arredondada `>= 7,0` (mesmo com nota `< 3,0`) | Retornar `APR` |
+| ACA-07 | Entradas válidas; frequência `>= 75`; média em `[5,0; 6,9]`; todas as notas arredondadas `>= 3,0` | Retornar `APRN` |
+| ACA-08 | Entradas válidas; frequência `>= 75`; média em `[5,0; 6,9]`; ao menos uma nota arredondada `< 3,0` | Retornar `REC` |
+| ACA-09 | Entradas válidas; frequência `>= 75`; média em `[3,0; 4,9]` | Retornar `REC` |
+| ACA-10 | Notas com 2+ casas decimais alterando nota individual ou média via `HALF_UP` | Decidir usando valores arredondados individualmente e média arredondada |
 
 ### Análise caixa-branca do grupo
 
 
 | Método ou trecho | Decisão, condição ou caminho | Obrigação de cobertura |
 |---|---|---|
-| `consolidarParcialmente`, validação de frequência nula | `Objects.requireNonNull(frequencia)` é executado antes das demais validações. | Exercitar frequência nula e confirmar `NullPointerException`; também executar o caminho com frequência presente. |
-| `consolidarParcialmente`, faixa da frequência | A decisão `frequencia < 0 |  |
-| `arredondarNota`, validação de nota nula | `Objects.requireNonNull(nota)` é executado para cada nota. | Exercitar nota nula em cada uma das três posições e confirmar `NullPointerException`. |
-| `arredondarNota`, finitude e domínio da nota | A decisão `!Float.isFinite(nota) |  |
-| `arredondarNota`, arredondamento individual | A nota é convertida para `BigDecimal` e recebe escala 1 com `RoundingMode.HALF_UP`. | Exercitar arredondamento para baixo, metade exata e para cima; verificar que a nota arredondada é usada posteriormente. |
-| `consolidarParcialmente`, cálculo da média | A média é calculada a partir das três notas já arredondadas e depois recebe escala 1 com `HALF_UP`. | Exercitar média exata, média com arredondamento para baixo e média com arredondamento para cima, especialmente nos limites 3, 5 e 7. |
-| `consolidarParcialmente`, média menor que 3 | A primeira decisão verifica `media.compareTo(3) < 0`. | Exercitar resultado verdadeiro com frequência abaixo de 75 e com frequência de pelo menos 75; exercitar resultado falso com média exatamente 3 ou maior. |
-| `consolidarParcialmente`, retorno de média baixa | Dentro da média menor que 3, o operador ternário verifica `frequencia < 75`. | Cobrir o retorno `REMF` e o retorno `REP`, incluindo frequência 74 e 75. |
-| `consolidarParcialmente`, frequência insuficiente após média suficiente | Depois de excluir média menor que 3, a decisão verifica `frequencia < 75`. | Exercitar o ramo verdadeiro com média pelo menos 3 e retornar `REPF`; exercitar o ramo falso com frequência pelo menos 75. |
-| `consolidarParcialmente`, média para aprovação por média | Com frequência suficiente, a decisão verifica `media >= 7`. | Exercitar verdadeiro com média 7 ou maior e falso com média abaixo de 7; confirmar que `APR` tem prioridade sobre `APRN`. |
-| `consolidarParcialmente`, menor nota | O código calcula `primeira.min(segunda).min(terceira)` para avaliar o menor valor arredondado. | Exercitar cada posição como menor nota e verificar o limite 3,0; a menor nota abaixo de 3 deve impedir `APRN`. |
-| `consolidarParcialmente`, aprovação por notas | A condição composta exige `media >= 5 && menorNota >= 3`. Ela só é alcançada quando a média é pelo menos 3 e menor que 7. | Exercitar os resultados verdadeiro e falso; cobrir média abaixo de 5, menor nota abaixo de 3, média entre 5 e 7 com menor nota 3 ou maior e curto-circuito quando `media >= 5` for falso. |
-| `consolidarParcialmente`, retorno de recuperação | O ramo final é alcançado quando frequência é suficiente, média é pelo menos 3, média é menor que 7 e a condição de `APRN` falha. | Exercitar `REC` por média entre 3 e 5 e por média entre 5 e 7 com alguma nota menor que 3. |
-| `consolidarParcialmente`, ordem dos retornos | A ordem efetiva é: média menor que 3; frequência menor que 75; média pelo menos 7; média pelo menos 5 e menor nota pelo menos 3; recuperação. | Exercitar combinações que satisfazem mais de uma descrição e confirmar o primeiro ramo aplicável. |
+| `consolidarParcialmente`, validação de `frequencia` | `Objects.requireNonNull(frequencia)` e `frequencia < 0` ou `frequencia > 100` (curto-circuito: `> 100` só avaliado se `>= 0`). | Exercitar `null`, `-1`, `101` e os limites válidos `0` e `100`. |
+| `arredondarNota`, validação das notas | Chamado para `nota1`, `nota2` e `nota3`; `requireNonNull` e `!Float.isFinite(nota)` ou `nota < 0` ou `nota > 10` em curto-circuito. | Exercitar `null` em cada posição, `NaN`, `±Infinity`, `< 0`, `> 10` e os limites válidos `0,0` e `10,0`. |
+| `arredondarNota` e cálculo da `media` | Arredonda cada nota para 1 casa (`HALF_UP`) e divide a soma por 3 com escala 1 (`HALF_UP`). | Exercitar `2,94` vs `2,95` (cruzando `3,0`) e médias com fração `1/3` e `2/3` cruzando `3,0`, `5,0` e `7,0`. |
+| `consolidarParcialmente`, `if (media < 3)` e ternário `frequencia < 75 ? REMF : REP` | Quando `media < 3`, separa `REMF` (`< 75`) e `REP` (`>= 75`). | Exercitar `media == 2,9` com `frequencia == 74` (`REMF`) e `75` (`REP`), e `media == 3,0` (ramo falso). |
+| `consolidarParcialmente`, `if (frequencia < 75)` | Alcançado com `media >= 3`; retorna `REPF`. | Exercitar `frequencia == 74` (com média `3,0` e `>= 7,0`) e `75` (ramo falso). |
+| `consolidarParcialmente`, `if (media >= 7)` | Alcançado com `frequencia >= 75`; retorna `APR` mesmo se alguma nota for `< 3,0`. | Exercitar `media == 7,0` (inclusive com uma nota `< 3,0`) e `media == 6,9`. |
+| `consolidarParcialmente`, `menorNota` e `if (media >= 5 && menorNota >= 3)` | Curto-circuito "e": `menorNota >= 3` só avaliada se `media >= 5`; usa `primeira.min(segunda).min(terceira)`. | Exercitar `media == 4,9` (`REC`), `media >= 5,0` fazendo cada posição (`nota1`, `nota2`, `nota3`) ser a menor `< 3,0` (`REC`), e fronteiras `media == 5,0` com `menorNota == 3,0` (`APRN`). |

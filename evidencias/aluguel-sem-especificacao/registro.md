@@ -3,7 +3,7 @@
 - Perfil: aluguel-sem-especificacao
 - Consulta e tentativas: [metadados](tentativas/001/metadados.json) e [resposta bruta](tentativas/001/resposta.txt)
 - Estado final da geração: `ok` (`motivo_termino: stop`)
-- Ocorrências e decisões do grupo: a suíte gerada pela IA ignorou o desconto de duração em uma expectativa de fidelidade e usava `@Nested`, que o tsDetect não conta. O oráculo foi corrigido e a estrutura ajustada para a medição.
+- Ocorrências e decisões do grupo: a suíte foi gerada como `CalculadoraCustoLocacaoTest` (já sem `@Nested`), mas chamava `total.roundingMode()` (inexistente em `BigDecimal`) e usava `switch` expression com setas em `custoSeguro`, que o parser do tsDetect não aceita. Todos os oráculos de negócio vieram corretos.
 
 ## Arquivos do perfil
 
@@ -24,5 +24,6 @@ Nenhum arquivo indisponível.
 
 | Caso ou método | Situação original | Alteração ou exclusão | Motivo e regra da especificação, se aplicável |
 |---|---|---|---|
-| `SuiteSemEspecificacao.Fidelidade.ouroQuatroDiariasSemFidelidade` | Esperava R$ 480,00, com comentário de desconto 0% | Esperado corrigido para R$ 456,00 | Quatro diárias estão na faixa de 3–6 e recebem 5% de desconto por duração; a fidelidade OURO não se aplica porque exige 5 diárias. |
-| Estrutura da suíte | Classes `@Nested` | Métodos promovidos ao nível da classe | Ajuste de integração para o tsDetect, que não conta métodos de classes internas. Casos e asserções preservados. |
+| `SuiteSemEspecificacao` (classe) | Declarada como `CalculadoraCustoLocacaoTest` | Renomeada para `SuiteSemEspecificacao` | O perfil Maven `aluguel-sem-especificacao` executa `br/com/aluguelcarros/SuiteSemEspecificacao.java`. |
+| `escalaEArredondamento` | Chamava `total.roundingMode()` | Removida a chamada inexistente `total.roundingMode()`, mantendo as verificações de escala e valor | `BigDecimal` não possui método `roundingMode()`. |
+| `custoSeguro` | Usava `switch` expression com setas (`->`) | Convertido para `switch` tradicional com `break` | Ajuste de integração para o parser do tsDetect, mantendo a mesma lógica e asserção. |

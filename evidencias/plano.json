@@ -1,5 +1,5 @@
 {
-  "criado_em_utc": "2026-12-01T12:33:07.037125+00:00",
+  "criado_em_utc": "2026-12-01T22:49:30.601193+00:00",
   "endpoint": "https://api.groq.com/openai/v1/chat/completions",
   "parametros": {
     "model": "openai/gpt-oss-120b",
@@ -24,34 +24,34 @@
     "academico-sem-analise"
   ],
   "prompts_sha256": {
-    "aluguel-completa": "687a0c6edefe53a4a0641eb7e6e7c0286c26b0f7277538fa121500e2e26f1a73",
-    "aluguel-sem-codigo": "c2bfe850bb2d3b4445acadcd94041a95dbba02138399d97a50cad1631f798bdd",
-    "aluguel-sem-especificacao": "1ef7f04ba36ff53d9951e97540528187fcda5a2abcc5b98a8fa11ae392af08a9",
+    "aluguel-completa": "1fd462861c9f965b4887d9281c431d0f57c57492ccc6590b50add2703f6b0cbe",
+    "aluguel-sem-codigo": "0d36634e29b8b8cebb9782d737228ddbefb758c343f0ffac894a1f6b0b062c7e",
+    "aluguel-sem-especificacao": "6c9f3a131e007f4b8617a8020afe1e79508c4495dd2bb7250c18dfe95f5419aa",
     "aluguel-sem-analise": "fa1240b97ab9b44183f72940f2a32b12a36391bb0444d66ff640a8351aa2856d",
-    "poquer-completa": "7b7d1724977af42084c3b3c39033b21dc01c4912a9e8366644b051544247af5a",
-    "poquer-sem-codigo": "ee76b572f5ea0b2c349b9e58cd64808290022c41bf78b14719431adb825c7b10",
-    "poquer-sem-especificacao": "7dfcaaaa7f2554a98bcadc9bb31dd8f90f8d9cef986b0f166d7d62dbacc86c12",
+    "poquer-completa": "aa249f836775a390e4fe85d0d91fe64d6fda3e3b23458a73a6b409482d4b0aa7",
+    "poquer-sem-codigo": "cacac62aba1a6bd56475981abefbafb19482826af03ec1c18a9c5bcd12995590",
+    "poquer-sem-especificacao": "e6df8a264e79888091aec862422f2a81913d4f4f15a3d1804abcb7c2454aa447",
     "poquer-sem-analise": "120976158ff869fc9c649906ce7a55924715ea5619d5a6d218c0770f17bbdc25",
-    "academico-completa": "9fa2e83c1b59800fba3f9e2fe3449fdb8011a72db76d8e3e893ff02d330c7578",
-    "academico-sem-codigo": "15128f53ca7fd6af619d16277d043383841f1de74241dee59a3c240193616a10",
-    "academico-sem-especificacao": "22bbef13430038e99d83fd55157220b02fec2aaee37cda2c62dc311536bdacfd",
+    "academico-completa": "0ae4484d5509e2475f93fc24ba971e0f7cd4e044b7e93f5ab4a602aaa7a1aaef",
+    "academico-sem-codigo": "43e0a9a09920c5b67701a5daf8a551a8d84d34898a1e8ff23b78dfdeda202beb",
+    "academico-sem-especificacao": "71dc7395b88153cbcbdae1df7112fbabc9273f01a595b6b64c93549fd1fcb3b8",
     "academico-sem-analise": "c5d8a5930918049da05371c5b73f679f7b0baa1f6d7ec811832db9e9e96b3de3"
   },
   "fontes_sha256": {
     "docs/aluguel/prompt-ablação-template.md": "67f104b4b3f44527cc29b996c69382b374b0722be71d1732109dbdf96465443f",
-    "analises/aluguel.md": "51bd22ded4333e8f4b3183cd7047dcdf1a87f182a5c3af0ea528347fee9b8c34",
+    "analises/aluguel.md": "4793a56e69f3e2c1f198f08bb9d278dd51a13324205783ffd098caaeaa3579bf",
     "src/main/java/br/com/aluguelcarros/CalculadoraCustoLocacao.java": "534fa6d6414d3f297b24912f1d8b2a6608bce1b61db70d828db034d5282da4d4",
     "src/main/java/br/com/aluguelcarros/CategoriaVeiculo.java": "ccca4548a9fc65b1ab59083a799f153fb4d826a90bf943865a0a06a06b46b8cf",
     "src/main/java/br/com/aluguelcarros/NivelCliente.java": "5f8863b9bdd2c88834ac0a0402078f8d0e80026aadda8623dba143ede2d82c74",
     "src/main/java/br/com/aluguelcarros/TipoSeguro.java": "779444389f6692ca68008df1b0ef3ea3b2b1c9df9e7dc51e0ecb55d77c0b76ad",
     "docs/poquer/prompt-ablação-template.md": "b1a6f52232a876aab420f093802e22ed49c680c00cbf1ded6b677cced0575c98",
-    "analises/poquer.md": "ea47b80dee10c8a48b7e41fd51f771bdabb1d61e7d0f5ef5b6e4ae4303622f06",
+    "analises/poquer.md": "98d31a0d3954bb09b7e76356cce40ea9e944f9e9a203017702ff454630a18908",
     "src/main/java/br/com/poquer/ClassificacaoMao.java": "caa804fe08d85aee7fb2fe85aedc1e09842effe8d3903865fc3ee8f30bb8e79c",
     "src/main/java/br/com/poquer/Mao.java": "d8e4e5cafdb0fd4ef2f78823c92947eb1b73a4eec39737596c642472ef102358",
     "src/main/java/br/com/poquer/Naipe.java": "d8fd51198995ead17ad6c9cd5ca45d35174dc339bc304e2f7e7781ba40deef69",
     "src/main/java/br/com/poquer/ValorCarta.java": "7ecf6dd67d4f458c32280c98459c78e1f7585398e64f1828bd832406d8411d22",
     "docs/academico/prompt-ablação-template.md": "929b6087b5bb6089f87f4e6d7795594395216dd1df9e797851f77c23c20bfa5f",
-    "analises/academico.md": "3fb62c034f5c480882b2ce801a1b7a49ed3f129c620400abb53d32cae17f11ab",
+    "analises/academico.md": "8f8ce9b523c9ea6292390d8941006f4fa192c280843bc03fa563e2996a4a3cdb",
     "src/main/java/br/com/academico/ConsolidacaoParcial.java": "469faffe107c9dfd8cf81896e2feeb3d49737add52941a90930d15719d28aa51",
     "src/main/java/br/com/academico/SituacaoAcademica.java": "03254477c26479f2a5a325002ea672fc2273e11a38465d17fbd94a558e719eb3"
   }

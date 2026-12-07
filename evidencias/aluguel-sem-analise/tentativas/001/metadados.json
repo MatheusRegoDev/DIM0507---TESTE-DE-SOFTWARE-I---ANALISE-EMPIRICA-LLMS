@@ -1,7 +1,7 @@
 {
   "perfil": "aluguel-sem-analise",
   "tentativa": 1,
-  "inicio_utc": "2026-12-01T13:19:28.653167+00:00",
+  "inicio_utc": "2026-12-01T22:51:50.873860+00:00",
   "endpoint": "https://api.groq.com/openai/v1/chat/completions",
   "requisicao_sha256": "ec9631c36a71f33eb64164a0c025c45cd3847fd8bc17157ef9ca6c8881ad6c53",
   "cabecalhos_requisicao": {
@@ -9,40 +9,23 @@
     "User-Agent": "analise-empirica-testes-llms/1.0"
   },
   "evidencia": "aluguel-sem-analise/tentativas/001",
-  "http": 200,
+  "http": 429,
   "cabecalhos": {
-    "date": "Tue, 01 Dec 2026 13:19:34 GMT",
+    "date": "Tue, 01 Dec 2026 22:52:21 GMT",
     "content-type": "application/json",
+    "retry-after": "1",
     "x-ratelimit-limit-requests": "1000",
     "x-ratelimit-limit-tokens": "8000",
-    "x-ratelimit-remaining-requests": "999",
-    "x-ratelimit-remaining-tokens": "5665",
-    "x-ratelimit-reset-requests": "1m26.4s",
-    "x-ratelimit-reset-tokens": "17.512s",
-    "x-request-id": "req_01m8rw58h6e08tbsvwqtxswqtp"
+    "x-ratelimit-remaining-requests": "997",
+    "x-ratelimit-remaining-tokens": "5688",
+    "x-ratelimit-reset-requests": "4m19.2s",
+    "x-ratelimit-reset-tokens": "17.34s",
+    "x-request-id": "req_01m8swy763e8evqcnxasd68qaa"
   },
   "credencial_omitida": false,
-  "resposta_sha256": "0274e2070d9043a6ca1e25e1ade855a9d32e258c9b7507c7d27ff55d52aea298",
-  "id_resposta": "chatcmpl-113e5ece-cc9f-442e-b1c4-79e78f0a1ab4",
-  "modelo_retornado": "openai/gpt-oss-120b",
-  "system_fingerprint": "fp_64b2f1c926",
-  "uso": {
-    "queue_time": 0.241733809,
-    "prompt_tokens": 2086,
-    "prompt_time": 0.233155968,
-    "completion_tokens": 2173,
-    "completion_time": 5.227778769,
-    "total_tokens": 4259,
-    "total_time": 5.460934737,
-    "prompt_tokens_details": {
-      "cached_tokens": 256
-    },
-    "completion_tokens_details": {
-      "reasoning_tokens": 41
-    }
-  },
-  "motivo_termino": "stop",
-  "estado": "ok",
-  "fim_utc": "2026-12-01T13:19:34.665667+00:00",
-  "duracao_s": 6.012
+  "resposta_sha256": "7d70f1456e7b66e660d416d80359ccda28c50f86a7dd886e122071edf3819172",
+  "estado": "erro_http",
+  "fim_utc": "2026-12-01T22:52:21.091101+00:00",
+  "duracao_s": 30.217,
+  "espera_s": 1
 }

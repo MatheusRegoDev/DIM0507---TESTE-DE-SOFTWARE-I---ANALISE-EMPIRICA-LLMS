@@ -1,6 +1,6 @@
 # Relatório da atividade com LLMs
 
-Substituam os campos entre colchetes. Preservem os títulos, os nomes dos perfis e as colunas. Usem `ND` para dado indisponível, com justificativa, e `0` para contagem efetivamente igual a zero.
+Relatório consolidado do estudo empírico de geração de testes unitários JUnit 5 com LLM (Groq Free / `openai/gpt-oss-120b`) sob quatro condições experimentais nos domínios de aluguel de carros, mão de pôquer e consolidação acadêmica. Todos os títulos, perfis e colunas do modelo oficial foram preservados; `0` indica contagem efetivamente nula e `ND` indica dado não aplicável ou indisponível, com justificativa.
 
 ## Identificação e ambiente
 
@@ -22,7 +22,7 @@ Substituam os campos entre colchetes. Preservem os títulos, os nomes dos perfis
 
 ## Análises anteriores às consultas
 
-Preencham os arquivos abaixo antes da geração. Registrem as classes de equivalência, os valores-limite, as tabelas de decisão e as obrigações de cobertura aplicáveis. Justifiquem critérios dispensados quando necessário. Os casos concretos e seus oráculos serão projetados pela LLM e discutidos após a geração.
+As análises caixa-preta (classes de equivalência, valores-limite e tabelas de decisão) e caixa-branca (obrigações de cobertura de decisões, ramos e curto-circuitos) das três funcionalidades foram elaboradas antes do congelamento do plano e estão registradas nos arquivos abaixo:
 
 - [Aluguel](analises/aluguel.md)
 - [Pôquer](analises/poquer.md)
@@ -62,7 +62,7 @@ Várias suítes geradas pela IA organizavam os casos em classes `@Nested`. O ada
 
 ## Métricas por perfil
 
-Em testes executados, registrem o total do Surefire e informem falhas, erros e ignorados nas colunas próprias. Em exclusões, contem os testes removidos antes da execução. Para linhas e ramos, usem o contador da classe principal no XML JaCoCo. Para mutação, contem apenas `KILLED` como mortos e incluam todos os mutantes reportados no denominador. Em outros estados, discriminem os nomes e as contagens.
+Métricas coletadas na execução offline das doze suítes: totais do Surefire (sem exclusões prévias), cobertura de linhas e ramos da classe principal segundo o XML do JaCoCo e pontuação de mutação do PIT considerando estritamente `KILLED` sobre o total de mutantes reportados.
 
 | Perfil | Testes no Surefire | Falhas | Erros | Ignorados | Exclusões | Linhas cobertas/total | Ramos cobertos/total | KILLED/total | SURVIVED | NO_COVERAGE | TIMED_OUT | Outros estados |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -81,7 +81,7 @@ Em testes executados, registrem o total do Surefire e informem falhas, erros e i
 
 ## Test smells por perfil
 
-Usem o `summary.json` do tsDetect para registrar os métodos reconhecidos e as contagens. Listem os tipos com ocorrência positiva e indiquem a evidência. Se a medição estiver indisponível, usem `ND` e expliquem o motivo.
+Contagens de métodos reconhecidos e ocorrências positivas extraídas do `summary.json` gerado pelo tsDetect para cada perfil:
 
 | Perfil | Métodos reconhecidos | Total de ocorrências | Tipos e contagens | Evidência ou justificativa de ND |
 |---|---|---|---|---|
@@ -100,7 +100,7 @@ Usem o `summary.json` do tsDetect para registrar os métodos reconhecidos e as c
 
 ## Comparação entre condições
 
-Calculem Completa menos cada ablação a partir das frações e arredondem apenas o resultado. Justifiquem `ND` quando a comparação estiver indisponível.
+Diferenças em pontos percentuais (`Completa` menos cada condição de ablação), calculadas a partir das frações exatas com arredondamento apenas no resultado final:
 
 | Funcionalidade | Comparação | Δ linhas (pp) | Δ ramos (pp) | Δ mutação (pp) | Justificativa para ND |
 |---|---|---|---|---|---|
@@ -124,7 +124,7 @@ Calculem Completa menos cada ablação a partir das frações e arredondem apena
 
 ## Discussão
 
-Para cada funcionalidade, citem IDs dos casos, métodos JUnit ou trechos das evidências. Comparem as quatro suítes lado a lado e expliquem as diferenças e o efeito da análise do grupo. Expliquem os test smells mais relevantes com exemplos das suítes. Identifiquem regras omitidas, redundâncias ou oráculos fracos quando observados e indiquem como revisariam os testes.
+Análise qualitativa e quantitativa por funcionalidade, comparando as quatro suítes lado a lado, o efeito da análise do grupo, os test smells observados, os mutantes sobreviventes e as melhorias propostas:
 
 - aluguel: todas as quatro suítes concluíram com `motivo_termino: stop` (sem truncamentos), mas três delas exigiram correção de oráculos contra a especificação. Em `aluguel-completa`, além de pequenos erros de compilação (`Executive`, espaço no nome do método `desconto15PorcentoA partirDe15Diarias` e chamada inexistente `total.roundingMode()`), três oráculos erraram o desconto de duração de 5% em 3–6 diárias (`dentroDaFranquiaSemCusto`: `360.00 → 342.00`; `seguroCompletoValorCorreto`: `975.00 → 933.00`; `atrasoMuitoAltoCobraUmaDiariaInteiraMesmoComDescontos`: `660.00 → 690.00`). Em `aluguel-sem-codigo` ocorreram cinco erros de oráculo (dois ignorando o desconto de 5% em 3–4 diárias e três aplicando 20% fixos de atraso em vez de 20% **por hora** em `atrasoDuasHorasVintePorCento`, `atrasoTresHorasVintePorCento` e `exemploCompleto`), mostrando que a ausência do código-fonte dificultou interpretar corretamente a fórmula multiplicativa de atraso. Em `aluguel-sem-especificacao` não houve nenhum erro de oráculo (apenas `total.roundingMode()` e conversão do `switch`), e em `aluguel-sem-analise` houve 1 erro no `@CsvSource` (`"6, SUV, 1512.00"` → `1596.00`, aplicando 10% em vez de 5%).
 - aluguel (métricas): todas as suítes cobriram 54/54 linhas (100%). Em ramos, `aluguel-sem-especificacao` atingiu 48/48 (100%), `aluguel-sem-codigo` 47/48, `aluguel-completa` 46/48 e `aluguel-sem-analise` 45/48. Na comparação principal (`Completa − Sem análise`), a análise do grupo trouxe ganho de **+2,1 pp em ramos** (pois `SuiteSemAnalise` deixou descobertos 3 ramos de curto-circuito nas regras de fidelidade `PRATA` e `OURO`, linhas 83 e 87), mas ficou **-2,5 pp em mutação** (35/40 contra 36/40) porque `SuiteSemAnalise.calculaValorDiariasComDescontoDuracao` testou as fronteiras exatas `6` e `14` de duração (matando as linhas 64 e 68), enquanto `SuiteCompleta` usou valores internos (`5` e `10`) e deixou sobreviver esses dois mutantes de contorno (`L64` e `L68`; já `L83`, `PRATA && numeroDiarias >= 7`, sobreviveu apenas em `aluguel-sem-analise`). A inspeção dos relatórios XML do PIT revelou ainda uma distinção fundamental entre os três mutantes `ConditionalsBoundaryMutator` que sobreviveram em todas as quatro suítes (`L103`, `L110` e `L114`): o mutante da **linha 103** (`if (quilometrosExcedentes <= 0)` → `< 0`) é um **mutante equivalente** — quando `quilometrosExcedentes == 0`, o original atribui `BigDecimal.ZERO`, enquanto o mutante entra no ramo `else` (`0 <= 100`) e calcula `0 × 0,80 = 0,00`, produzindo exatamente o mesmo valor e escala após `setScale(2, RoundingMode.HALF_UP)` para qualquer entrada possível; logo, **nenhum teste consegue matá-lo**, e o **teto matável real de `CalculadoraCustoLocacao` é 39/40 (97,5%)**. Em contraste, as linhas **110** (`<= 100` → `< 100`) e **114** (`<= 300` → `< 300`) são **não equivalentes (matáveis)** e sobreviveram porque nenhuma das quatro suítes testou os excedentes exatos de `100` e `300` km (escolheram valores como `201`, `250`, `350`, `401` ou `500` km). Para melhorar, acrescentaríamos testes exatos para os limites matáveis de excedente (`100` e `300` km), duração (`6` e `14` diárias) e fidelidade (`PRATA` com `7` diárias), levando a suíte ao teto real de **39/40**.
